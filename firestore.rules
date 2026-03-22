@@ -1,0 +1,50 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function myRole() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('role', 'student');
+    }
+    function isAdmin()   { return myRole() == 'admin'; }
+    function isTeacher() { return myRole() == 'teacher' || isAdmin(); }
+
+    // User profiles
+    match /users/{userId} {
+      allow read: if request.auth != null && (
+        request.auth.uid == userId || isTeacher()
+      );
+      allow create: if request.auth != null && request.auth.uid == userId;
+      allow update: if request.auth != null && (
+        request.auth.uid == userId ||
+        isAdmin() ||
+        (myRole() == 'teacher' && (
+          resource.data.get('teacherId', '') == request.auth.uid ||
+          request.resource.data.get('teacherId', '') == request.auth.uid
+        ))
+      );
+      allow delete: if request.auth != null && (
+        isAdmin() ||
+        (myRole() == 'teacher' && resource.data.get('teacherId', '') == request.auth.uid)
+      );
+    }
+
+    // Config documents
+    match /config/{docId} {
+      // API keys — admin only
+      allow read, write: if docId == 'apiKeys'
+        && request.auth != null
+        && isAdmin();
+      // Teacher codes — any logged-in user can read, only teachers/admins write
+      allow read: if docId == 'teacherCodes' && request.auth != null;
+      allow write: if docId == 'teacherCodes'
+        && request.auth != null
+        && isTeacher();
+    }
+
+    // Subjects
+    match /subjects/{subjectId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && isTeacher();
+    }
+  }
+}

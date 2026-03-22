@@ -1,0 +1,2014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>MathSG — Secondary Mathematics</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#fff;--bg2:#f7f7f5;--bg3:#f0efe9;
+  --text:#1a1a18;--text2:#6b6b66;--text3:#9e9e98;
+  --border:rgba(0,0,0,.10);--border2:rgba(0,0,0,.18);--border3:rgba(0,0,0,.30);
+  --ok:#2e7d32;--ok-bg:#eaf3de;
+  --err:#b91c1c;--err-bg:#fcebeb;
+  --warn:#92400e;--warn-bg:#fef3c7;
+  --info:#1e40af;--info-bg:#eff6ff;
+  --purple:#5b21b6;--purple-bg:#ede9fe;
+  --r:8px;--rl:12px
+}
+@media(prefers-color-scheme:dark){:root{
+  --bg:#1c1c1a;--bg2:#252523;--bg3:#2e2e2b;
+  --text:#f0efe9;--text2:#a0a09a;--text3:#6b6b66;
+  --border:rgba(255,255,255,.10);--border2:rgba(255,255,255,.18);--border3:rgba(255,255,255,.32);
+  --ok:#6abf69;--ok-bg:#17340a;--err:#f87171;--err-bg:#3b1010;
+  --warn:#fcd34d;--warn-bg:#3b2a00;--info:#93c5fd;--info-bg:#1e2f5e;
+  --purple:#a78bfa;--purple-bg:#2e1065
+}}
+html{font-size:16px}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif;background:var(--bg3);color:var(--text);line-height:1.6;min-height:100vh}
+.wrap{max-width:860px;margin:0 auto;padding:0 1.25rem 4rem}
+
+/* NAV */
+nav{background:var(--bg);border-bottom:.5px solid var(--border);position:sticky;top:0;z-index:200}
+.nav-in{max-width:860px;margin:0 auto;padding:0 1.25rem;height:52px;display:flex;align-items:center;gap:8px}
+.nav-logo{font-size:15px;font-weight:600;flex:1;cursor:pointer;user-select:none}
+.nav-logo span{font-weight:400;color:var(--text2)}
+.nav-pill{font-size:11px;padding:2px 9px;border-radius:20px;font-weight:600}
+.nav-user{font-size:12px;color:var(--text2);max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nav-btn{font-size:12px;background:none;border:.5px solid var(--border2);border-radius:20px;padding:3px 10px;cursor:pointer;color:var(--text2);white-space:nowrap}
+.nav-btn:hover{background:var(--bg2)}
+.nav-btn.active{background:var(--text);color:var(--bg);border-color:var(--text)}
+.nav-btn.danger{color:var(--err);border-color:rgba(185,28,28,.3)}
+
+.screen{display:none}.screen.active{display:block}
+
+/* ── AUTH ── */
+.center-wrap{display:flex;justify-content:center;padding:3rem 0;min-height:80vh;align-items:flex-start}
+.card{width:100%;max-width:420px;background:var(--bg);border:.5px solid var(--border2);border-radius:var(--rl);overflow:hidden}
+.card-head{padding:1.75rem 1.75rem 1.25rem;border-bottom:.5px solid var(--border);text-align:center}
+.card-head .logo{font-size:32px;margin-bottom:8px}
+.card-head h2{font-size:20px;font-weight:600}
+.card-head p{font-size:13px;color:var(--text2);margin-top:4px}
+.tabs{display:flex;border-bottom:.5px solid var(--border)}
+.tab-btn{flex:1;padding:10px;text-align:center;font-size:13px;font-weight:500;cursor:pointer;color:var(--text2);border:none;background:none;border-bottom:2px solid transparent}
+.tab-btn.active{color:var(--text);border-bottom-color:var(--text)}
+.card-body{padding:1.5rem 1.75rem}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:11px;font-weight:600;color:var(--text2);margin-bottom:5px;text-transform:uppercase;letter-spacing:.04em}
+.field input,.field select{width:100%;border:.5px solid var(--border2);border-radius:var(--r);padding:10px 13px;font-size:14px;color:var(--text);background:var(--bg);transition:border-color .15s;font-family:inherit}
+.field input:focus,.field select:focus{outline:none;border-color:var(--border3)}
+.field input::placeholder{color:var(--text3)}
+.field select option{background:var(--bg);color:var(--text)}
+.alert{font-size:13px;border-radius:var(--r);padding:9px 12px;margin-bottom:12px;display:none}
+.alert.err{background:var(--err-bg);color:var(--err)}
+.alert.ok{background:var(--ok-bg);color:var(--ok)}
+.alert.info{background:var(--info-bg);color:var(--info)}
+.hint{font-size:12px;color:var(--text2);margin-bottom:14px;line-height:1.5}
+.btn{border-radius:var(--r);padding:10px 18px;font-size:14px;font-weight:600;cursor:pointer;border:none;transition:opacity .12s}
+.btn-full{width:100%}
+.btn-pri{background:var(--text);color:var(--bg)}
+.btn-pri:hover{opacity:.82}
+.btn-pri:disabled{opacity:.3;cursor:not-allowed}
+.btn-sec{background:none;border:.5px solid var(--border2);color:var(--text)}
+.btn-sec:hover{background:var(--bg2)}
+.btn-ok{background:var(--ok);color:#fff}
+.btn-ok:hover{opacity:.87}
+.btn-err{background:var(--err);color:#fff}
+.btn-err:hover{opacity:.87}
+.btn-sm{padding:6px 13px;font-size:12px}
+
+/* ── SPINNER ── */
+.spinner-wrap{text-align:center;padding:3rem 1rem;color:var(--text2);font-size:14px}
+.spinner{width:28px;height:28px;border:2px solid var(--border);border-top-color:var(--text);border-radius:50%;animation:spin .75s linear infinite;margin:0 auto 14px}
+.mini-spin{width:14px;height:14px;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;animation:spin .6s linear infinite;flex-shrink:0;display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── CRM / TEACHER DASHBOARD ── */
+.page-head{padding:2rem 0 1.5rem;border-bottom:.5px solid var(--border);margin-bottom:1.5rem}
+.page-head h1{font-size:22px;font-weight:600}
+.page-head p{font-size:13px;color:var(--text2);margin-top:4px}
+.tab-row{display:flex;gap:0;border-bottom:.5px solid var(--border);margin-bottom:1.5rem;overflow-x:auto}
+.tab-row button{padding:10px 18px;font-size:13px;font-weight:500;cursor:pointer;color:var(--text2);border:none;background:none;border-bottom:2px solid transparent;white-space:nowrap}
+.tab-row button.active{color:var(--text);border-bottom-color:var(--text)}
+.tab-row button:hover{color:var(--text)}
+.section-head{font-size:11px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px;margin-top:1.5rem}
+.section-head:first-child{margin-top:0}
+
+/* stat cards */
+.stats-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-bottom:1.5rem}
+.stat{background:var(--bg);border:.5px solid var(--border);border-radius:var(--r);padding:14px 16px}
+.stat-n{font-size:28px;font-weight:700;line-height:1}
+.stat-l{font-size:12px;color:var(--text2);margin-top:4px}
+
+/* table */
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-size:11px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.05em;padding:8px 12px;border-bottom:.5px solid var(--border);background:var(--bg2);white-space:nowrap}
+td{padding:10px 12px;border-bottom:.5px solid var(--border);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--bg2)}
+.badge{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px}
+.badge-ok{background:var(--ok-bg);color:var(--ok)}
+.badge-err{background:var(--err-bg);color:var(--err)}
+.badge-warn{background:var(--warn-bg);color:var(--warn)}
+.badge-info{background:var(--info-bg);color:var(--info)}
+.badge-purple{background:var(--purple-bg);color:var(--purple)}
+.badge-gray{background:var(--bg2);color:var(--text2);border:.5px solid var(--border)}
+
+/* search/filter bar */
+.filter-bar{display:flex;gap:8px;margin-bottom:1rem;flex-wrap:wrap}
+.filter-bar input,.filter-bar select{border:.5px solid var(--border2);border-radius:var(--r);padding:8px 12px;font-size:13px;color:var(--text);background:var(--bg);font-family:inherit}
+.filter-bar input{flex:1;min-width:160px}
+.filter-bar input:focus,.filter-bar select:focus{outline:none;border-color:var(--border3)}
+
+/* CRM key panel */
+.key-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-bottom:1.5rem}
+.key-card{background:var(--bg);border:.5px solid var(--border);border-radius:var(--rl);padding:16px 18px}
+.key-card-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.key-icon{font-size:20px}
+.key-card-name{font-size:14px;font-weight:600}
+.key-card-model{font-size:11px;color:var(--text3)}
+.key-status{margin-left:auto}
+.key-inp-row{display:flex;gap:6px}
+.key-inp-row input{flex:1;border:.5px solid var(--border2);border-radius:var(--r);padding:8px 11px;font-size:12px;color:var(--text);background:var(--bg);font-family:'Courier New',monospace}
+.key-inp-row input:focus{outline:none;border-color:var(--border3)}
+.key-note{font-size:11px;color:var(--text3);margin-top:6px;line-height:1.4}
+
+/* subject/grade manager */
+.subject-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin-bottom:1rem}
+.subject-card{background:var(--bg);border:.5px solid var(--border);border-radius:var(--r);padding:14px 16px;position:relative}
+.subject-card h4{font-size:13px;font-weight:600;margin-bottom:4px}
+.subject-card p{font-size:12px;color:var(--text2);line-height:1.4}
+.subject-card .sc-actions{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.subject-card .sc-del{position:absolute;top:10px;right:10px;background:none;border:none;font-size:16px;cursor:pointer;color:var(--text3);line-height:1}
+.subject-card .sc-del:hover{color:var(--err)}
+.chip-wrap{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.chip{font-size:11px;padding:2px 8px;border-radius:20px;background:var(--bg2);border:.5px solid var(--border);color:var(--text2)}
+
+/* student detail expand */
+.expand-row{background:var(--bg2)}
+.expand-inner{padding:12px 16px;display:none}
+.expand-inner.open{display:block}
+.prog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px;margin-top:8px}
+.prog-sec{background:var(--bg);border:.5px solid var(--border);border-radius:6px;padding:7px 10px}
+.prog-sec-name{font-size:11px;font-weight:500;color:var(--text);line-height:1.3;margin-bottom:2px}
+.prog-sec-score{font-size:11px}
+
+/* progress dots */
+.dots{display:flex;gap:2px;flex-wrap:wrap;max-width:240px}
+.dot{width:9px;height:9px;border-radius:2px;background:var(--bg3);border:.5px solid var(--border)}
+.dot.done{background:var(--ok)}
+
+/* modal */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:500;display:none;align-items:center;justify-content:center;padding:.75rem}
+.modal-bg.open{display:flex}
+.modal{background:var(--bg);border-radius:var(--rl);padding:1.5rem;width:100%;max-width:680px;max-height:90vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.modal h3{font-size:17px;font-weight:600;margin-bottom:1rem;padding-bottom:.75rem;border-bottom:.5px solid var(--border)}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:1rem;flex-wrap:wrap}
+
+/* section row in modal */
+.sec-row{background:var(--bg2);border:.5px solid var(--border);border-radius:var(--r);padding:14px;margin-bottom:10px}
+.sec-row-header{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.sec-row-header .sec-qty{width:60px;text-align:center;flex-shrink:0;border:.5px solid var(--border2);border-radius:var(--r);padding:6px 8px;font-size:14px;color:var(--text);background:var(--bg)}
+.sec-row-header .sec-topics-info{flex:1;min-width:120px;font-size:12px;color:var(--text2);line-height:1.4}
+.sec-row .sec-label{font-size:11px;color:var(--text3);margin-bottom:8px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.sec-row .sec-checkboxes{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px;margin-bottom:12px}
+.sec-row .sec-checkboxes label{font-size:13px;cursor:pointer;display:flex;align-items:center;gap:6px;padding:5px 8px;background:var(--bg);border:.5px solid var(--border);border-radius:6px;transition:border-color .1s}
+.sec-row .sec-checkboxes label:hover{border-color:var(--border2)}
+.sec-row .sec-checkboxes label input{flex-shrink:0;width:14px;height:14px;cursor:pointer;accent-color:var(--ok)}
+.sec-row select[multiple]{width:100%;height:auto;min-height:60px;font-size:13px;border:.5px solid var(--border2);border-radius:var(--r);background:var(--bg);color:var(--text);padding:4px}
+
+/* ── STUDENT HOME ── */
+.hero{padding:2rem 0 1.5rem;border-bottom:.5px solid var(--border);margin-bottom:1.5rem}
+.hero h1{font-size:24px;font-weight:600}
+.hero p{font-size:14px;color:var(--text2);margin-top:5px}
+.ptrack{background:var(--bg2);border-radius:4px;height:5px;margin:1rem 0 .4rem;overflow:hidden}
+.pfill{height:100%;background:var(--ok);border-radius:4px;transition:width .5s}
+.ptxt{font-size:12px;color:var(--text2)}
+.topic-blk{margin-bottom:2rem}
+.topic-hd{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--text3);margin-bottom:10px;padding-bottom:6px;border-bottom:.5px solid var(--border)}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.scard{background:var(--bg);border:.5px solid var(--border);border-radius:var(--r);padding:11px 13px;cursor:pointer;transition:border-color .12s,background .12s,transform .08s;user-select:none}
+.scard:hover:not(.locked){border-color:var(--border2);background:var(--bg2);transform:translateY(-1px)}
+.scard.done{border-color:rgba(46,125,50,.4)}
+.scard.locked{opacity:.38;cursor:not-allowed}
+.snum{font-size:11px;color:var(--text3);margin-bottom:3px}
+.sname{font-size:13px;font-weight:500;line-height:1.35}
+.sscore{font-size:11px;color:var(--ok);margin-top:5px;font-weight:500}
+.slocked{font-size:11px;color:var(--text3);margin-top:5px}
+
+/* ── QUIZ ── */
+.qbar{display:flex;align-items:center;gap:10px;padding:1.25rem 0 1rem;border-bottom:.5px solid var(--border);margin-bottom:1.5rem;flex-wrap:wrap}
+.back-btn{background:none;border:none;font-size:13px;color:var(--text2);cursor:pointer;padding:0}
+.back-btn:hover{color:var(--text)}
+.qtitle{font-size:16px;font-weight:600;flex:1}
+.abadge{font-size:12px;background:var(--bg2);border:.5px solid var(--border);border-radius:20px;padding:3px 10px;color:var(--text2)}
+.qblock{background:var(--bg);border:.5px solid var(--border);border-radius:var(--rl);padding:18px 20px;margin-bottom:10px;transition:border-color .2s}
+.qblock.answered{border-color:var(--border2)}
+.qlabel{font-size:11px;color:var(--text3);margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.qtype-pill{font-size:10px;padding:2px 7px;border-radius:20px;font-weight:600}
+.pill-mcq{background:var(--info-bg);color:var(--info)}
+.pill-short{background:var(--warn-bg);color:var(--warn)}
+.pill-fill{background:var(--ok-bg);color:var(--ok)}
+.pill-work{background:var(--err-bg);color:var(--err)}
+.qtext{font-size:15px;line-height:1.65;margin-bottom:14px}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opt{text-align:left;background:var(--bg2);border:.5px solid var(--border);border-radius:var(--r);padding:9px 13px;font-size:14px;color:var(--text);cursor:pointer;width:100%;transition:border-color .1s,background .1s}
+.opt:hover:not(:disabled){border-color:var(--border2);background:var(--bg3)}
+.opt.selected{border-color:var(--border3);background:var(--bg);font-weight:500}
+.txt-inp{width:100%;border:.5px solid var(--border2);border-radius:var(--r);padding:10px 13px;font-size:14px;color:var(--text);background:var(--bg);font-family:inherit}
+.txt-inp:focus{outline:none;border-color:var(--border3)}
+.txt-inp::placeholder{color:var(--text3)}
+.work-inp{width:100%;border:.5px solid var(--border2);border-radius:var(--r);padding:10px 13px;font-size:14px;color:var(--text);background:var(--bg);font-family:'Courier New',monospace;resize:vertical;min-height:110px;line-height:1.6}
+.work-inp:focus{outline:none;border-color:var(--border3)}
+.work-inp::placeholder{font-family:inherit;color:var(--text3);font-size:13px}
+.work-hint{font-size:12px;color:var(--text3);margin-top:6px;line-height:1.5}
+.qfooter{margin-top:1.5rem;padding-top:1.25rem;border-top:.5px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.fnote{font-size:13px;color:var(--text2)}
+.marking-bar{background:var(--info-bg);border:.5px solid var(--info);border-radius:var(--r);padding:10px 14px;font-size:13px;color:var(--info);margin-bottom:12px;display:none;align-items:center;gap:8px}
+.marking-bar.visible{display:flex}
+.errbox{text-align:center;padding:2.5rem 1rem;color:var(--text2)}
+.errbox p{margin-bottom:.75rem;font-size:14px;line-height:1.6}
+.errcode{font-size:12px;color:var(--text3);font-family:'Courier New',monospace;background:var(--bg2);border-radius:var(--r);padding:8px 12px;margin-bottom:1rem;text-align:left;word-break:break-all}
+
+/* ── RESULTS ── */
+.rhero{padding:2rem 0 1.25rem;border-bottom:.5px solid var(--border);margin-bottom:1.5rem}
+.rseclbl{font-size:12px;color:var(--text3);margin-bottom:6px;font-weight:500}
+.rscorenum{font-size:44px;font-weight:700;line-height:1}
+.rscpct{font-size:16px;font-weight:500;color:var(--text2);margin-top:4px}
+.rscmsg{font-size:14px;color:var(--text2);margin-top:8px}
+.ritem{padding:15px 0;border-bottom:.5px solid var(--border)}
+.ritem:last-child{border-bottom:none}
+.rrow{display:flex;gap:10px;align-items:flex-start}
+.rbadge{flex-shrink:0;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;margin-top:1px}
+.rbadge.ok{background:var(--ok-bg);color:var(--ok)}
+.rbadge.no{background:var(--err-bg);color:var(--err)}
+.rbadge.part{background:var(--warn-bg);color:var(--warn)}
+.rcontent{flex:1}
+.rq{font-size:14px;line-height:1.55}
+.rtype{font-size:11px;margin-bottom:4px}
+.rdetail{margin-top:7px;display:flex;flex-direction:column;gap:4px}
+.rline{font-size:13px}.rline .lbl{color:var(--text2)}.rline .val{font-weight:500}
+.rline .val.good{color:var(--ok)}.rline .val.bad{color:var(--err)}
+.rexp{font-size:12px;color:var(--text2);margin-top:6px;line-height:1.55;padding:8px 10px;background:var(--bg2);border-radius:6px;border-left:2px solid var(--border2)}
+.rwork{font-size:12px;font-family:'Courier New',monospace;background:var(--bg2);border-radius:6px;padding:8px 10px;margin-top:5px;white-space:pre-wrap;line-height:1.6}
+.ai-fb{margin-top:8px;padding:10px 12px;border-radius:var(--r);font-size:13px;line-height:1.6}
+.ai-fb.pass{background:var(--ok-bg);border:.5px solid rgba(46,125,50,.25);color:var(--ok)}
+.ai-fb.partial{background:var(--warn-bg);border:.5px solid rgba(146,64,14,.25);color:var(--warn)}
+.ai-fb.fail{background:var(--err-bg);border:.5px solid rgba(185,28,28,.25);color:var(--err)}
+.ract-row{display:flex;gap:10px;margin-top:1.75rem;flex-wrap:wrap}
+
+@media(max-width:520px){
+  .sgrid{grid-template-columns:repeat(2,1fr)}
+  .rscorenum{font-size:36px}
+  .stats-row{grid-template-columns:repeat(2,1fr)}
+  .key-grid{grid-template-columns:1fr}
+  .modal{padding:1rem;border-radius:12px 12px 0 0;max-height:85vh;margin-top:auto}
+  .modal-bg{align-items:flex-end;padding:0}
+  .sec-row{padding:10px}
+  .sec-row .sec-checkboxes{gap:6px 10px}
+  .sec-qty{width:48px!important;font-size:12px}
+}
+</style>
+</head>
+<body>
+
+<!-- FIREBASE SDK -->
+<script type="module">
+import { initializeApp }                                  from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+import { getAuth, createUserWithEmailAndPassword,
+         signInWithEmailAndPassword, signOut,
+         onAuthStateChanged, updateProfile }               from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
+import { getFirestore, doc, setDoc, getDoc, getDocs,
+         updateDoc, deleteDoc, collection, addDoc,
+         serverTimestamp, query, orderBy }                 from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+
+/* ══════════════════════════════════════════
+   FIREBASE CONFIG
+══════════════════════════════════════════ */
+const FB = {
+  apiKey:            "AIzaSyBhd8pGoZpO6Q9FBYnHhYkFRHRMrDqHq8s",
+  authDomain:        "tution-6c2f1.firebaseapp.com",
+  projectId:         "tution-6c2f1",
+  storageBucket:     "tution-6c2f1.firebasestorage.app",
+  messagingSenderId: "138861967708",
+  appId:             "1:138861967708:web:2da6973ae3b27526762999"
+};
+
+const app  = initializeApp(FB);
+const auth = getAuth(app);
+const db   = getFirestore(app);
+
+/* ══════════════════════════════════════════
+   CONSTANTS
+══════════════════════════════════════════ */
+const GRADES = ['Secondary 1','Secondary 2','Secondary 3','Secondary 4','Secondary 5'];
+
+/* ══════════════════════════════════════════
+   SUBJECTS — all Singapore secondary subjects
+   Each subject has topics used for teacher-created sections
+══════════════════════════════════════════ */
+const SUBJECTS = {
+  mathematics: {
+    label: 'Mathematics',
+    icon: '📐',
+    teacher: 'mathematics teacher',
+    syllabus: 'Singapore MOE',
+    topics: [
+      { key:'factors',      label:'Factors & HCF/LCM',       desc:'Prime numbers, factors, multiples, HCF, LCM' },
+      { key:'integers',     label:'Integers',                 desc:'Positive and negative integers, operations' },
+      { key:'realnumbers',  label:'Real Numbers',             desc:'Rational and irrational numbers, fractions, decimals, estimation' },
+      { key:'algebra-expr', label:'Algebraic Expressions',    desc:'Expansion, factorisation, substitution' },
+      { key:'linear-eq',    label:'Linear Equations',         desc:'Solving linear equations, word problems' },
+      { key:'inequalities', label:'Inequalities',             desc:'Linear inequalities, solution sets' },
+      { key:'ratio',        label:'Ratio & Proportion',       desc:'Ratio, proportion, rate, speed' },
+      { key:'percentage',   label:'Percentage',               desc:'Percentage change, profit, loss, interest' },
+      { key:'angles',       label:'Angles & Polygons',        desc:'Angle properties, parallel lines, polygons' },
+      { key:'perimeter',    label:'Perimeter & Area',         desc:'Perimeter and area of 2D shapes' },
+      { key:'volume',       label:'Volume & Surface Area',    desc:'Volume and surface area of 3D solids' },
+      { key:'statistics',   label:'Statistics',               desc:'Mean, median, mode, graphs, data analysis' },
+      { key:'probability',  label:'Probability',              desc:'Basic probability, combined events' },
+      { key:'pythagoras',   label:'Pythagoras & Trigonometry',desc:'Pythagoras theorem, trigonometric ratios' },
+      { key:'quadratic',    label:'Quadratic Equations',      desc:'Solving quadratics, factorisation, formula' },
+      { key:'vectors',      label:'Vectors',                  desc:'Vector notation, addition, scalar multiplication' },
+    ]
+  },
+  english: {
+    label: 'English Language',
+    icon: '📝',
+    teacher: 'English Language teacher',
+    syllabus: 'Singapore MOE',
+    topics: [
+      { key:'comprehension',  label:'Reading Comprehension',    desc:'Inferential and literal comprehension, vocabulary in context' },
+      { key:'vocab',          label:'Vocabulary',               desc:'Word meanings, synonyms, antonyms, word families' },
+      { key:'grammar',        label:'Grammar',                  desc:'Tenses, subject-verb agreement, articles, prepositions' },
+      { key:'synthesis',      label:'Synthesis & Transformation',desc:'Combining sentences, direct and indirect speech' },
+      { key:'editing',        label:'Editing',                  desc:'Identifying and correcting grammatical errors' },
+      { key:'situational',    label:'Situational Writing',      desc:'Formal and informal letters, emails, reports, speeches' },
+      { key:'continuous',     label:'Continuous Writing',       desc:'Essays, narratives, argumentative writing' },
+      { key:'listening',      label:'Listening Comprehension',  desc:'Note-taking, multiple choice, sequencing' },
+    ]
+  },
+  chinese: {
+    label: 'Chinese Language',
+    icon: '🈶',
+    teacher: 'Chinese Language teacher',
+    syllabus: 'Singapore MOE',
+    topics: [
+      { key:'hanyu-pinyin',   label:'Hanyu Pinyin',             desc:'Tones, initials, finals, pinyin rules' },
+      { key:'characters',     label:'Chinese Characters',       desc:'Stroke order, radicals, character recognition' },
+      { key:'vocab-cn',       label:'Vocabulary',               desc:'Word meanings, usage, idioms and phrases' },
+      { key:'grammar-cn',     label:'Grammar & Sentence Structure',desc:'Sentence patterns, conjunctions, complements' },
+      { key:'reading-cn',     label:'Reading Comprehension',    desc:'Comprehension passages, inference, main ideas' },
+      { key:'composition-cn', label:'Composition Writing',      desc:'Narrative, descriptive, argumentative compositions' },
+      { key:'listening-cn',   label:'Listening',                desc:'Listening comprehension, oral response' },
+      { key:'oral-cn',        label:'Oral Communication',       desc:'Reading aloud, picture conversation, discussion' },
+    ]
+  },
+  science: {
+    label: 'Science',
+    icon: '🔬',
+    teacher: 'Science teacher',
+    syllabus: 'Singapore MOE',
+    topics: [
+      { key:'cells',          label:'Cells & Life Processes',   desc:'Cell structure, functions, organisation of life' },
+      { key:'diversity',      label:'Diversity of Life',        desc:'Classification of organisms, adaptation, ecosystems' },
+      { key:'reproduction',   label:'Reproduction',             desc:'Sexual and asexual reproduction, genetics basics' },
+      { key:'matter',         label:'Matter & Its Properties',  desc:'States of matter, physical and chemical changes' },
+      { key:'mixtures',       label:'Mixtures & Separation',    desc:'Solutions, suspensions, methods of separation' },
+      { key:'atoms',          label:'Atoms & Elements',         desc:'Atomic structure, periodic table, elements and compounds' },
+      { key:'energy',         label:'Energy',                   desc:'Forms of energy, energy conversion, conservation' },
+      { key:'forces',         label:'Forces & Motion',          desc:'Types of forces, Newtons laws, speed and velocity' },
+      { key:'light',          label:'Light',                    desc:'Reflection, refraction, lenses, optical instruments' },
+      { key:'electricity',    label:'Electricity',              desc:'Current, voltage, resistance, circuits' },
+    ]
+  },
+  biology: {
+    label: 'Biology',
+    icon: '🧬',
+    teacher: 'Biology teacher',
+    syllabus: 'Singapore MOE',
+    topics: [
+      { key:'bio-cells',      label:'Cell Biology',             desc:'Cell structure, organelles, cell division, osmosis' },
+      { key:'bio-nutrition',  label:'Nutrition',                desc:'Nutrients, digestion, absorption, assimilation' },
+      { key:'bio-transport',  label:'Transport in Living Things',desc:'Blood, circulatory system, transpiration in plants' },
+      { key:'bio-respiration',label:'Respiration',              desc:'Aerobic and anaerobic respiration, gas exchange' },
+      { key:'bio-excretion',  label:'Excretion',                desc:'Kidney, urine formation, skin, lungs' },
+      { key:'bio-sensitivity',label:'Sensitivity & Coordination',desc:'Nervous system, hormones, homeostasis' },
+      { key:'bio-reproduction',label:'Reproduction',            desc:'Human reproduction, menstrual cycle, fertilisation' },
+      { key:'bio-genetics',   label:'Genetics & Heredity',      desc:'DNA, chromosomes, inheritance, variation' },
+      { key:'bio-ecology',    label:'Ecology',                  desc:'Food chains, webs, population, environment' },
+    ]
+  },
+  chemistry: {
+    label: 'Chemistry',
+    icon: '⚗️',
+    teacher: 'Chemistry teacher',
+    syllabus: 'Singapore MOE',
+    topics: [
+      { key:'chem-matter',    label:'Kinetic Particle Theory',  desc:'States of matter, changes of state, diffusion' },
+      { key:'chem-atoms',     label:'Atomic Structure',         desc:'Protons, neutrons, electrons, isotopes, electron configuration' },
+      { key:'chem-bonding',   label:'Chemical Bonding',         desc:'Ionic, covalent, metallic bonding, structures' },
+      { key:'chem-formulae',  label:'Chemical Formulae',        desc:'Writing formulae, naming compounds, mole concept' },
+      { key:'chem-reactions', label:'Chemical Reactions',       desc:'Balancing equations, types of reactions, rates' },
+      { key:'chem-acids',     label:'Acids, Bases & Salts',     desc:'pH, indicators, neutralisation, salt preparation' },
+      { key:'chem-metals',    label:'Metals',                   desc:'Reactivity series, extraction, corrosion' },
+      { key:'chem-organic',   label:'Organic Chemistry',        desc:'Hydrocarbons, alkanes, alkenes, alcohols, polymers' },
+      { key:'chem-redox',     label:'Redox & Electrolysis',     desc:'Oxidation, reduction, electrochemical cells' },
+    ]
+  },
+  physics: {
+    label: 'Physics',
+    icon: '⚡',
+    teacher: 'Physics teacher',
+    syllabus: 'Singapore MOE',
+    topics: [
+      { key:'phy-measurement',label:'Measurement',              desc:'SI units, scalars, vectors, significant figures' },
+      { key:'phy-kinematics', label:'Kinematics',               desc:'Speed, velocity, acceleration, distance-time graphs' },
+      { key:'phy-dynamics',   label:'Dynamics',                 desc:'Newtons laws, friction, momentum, impulse' },
+      { key:'phy-pressure',   label:'Pressure',                 desc:'Pressure in fluids, atmospheric pressure, Archimedes' },
+      { key:'phy-energy',     label:'Energy, Work & Power',     desc:'Work done, kinetic and potential energy, efficiency' },
+      { key:'phy-thermal',    label:'Thermal Physics',          desc:'Temperature, heat transfer, specific heat capacity' },
+      { key:'phy-waves',      label:'Waves',                    desc:'Wave properties, sound, light, electromagnetic spectrum' },
+      { key:'phy-electricity',label:'Electricity',              desc:'Charge, current, voltage, resistance, circuits' },
+      { key:'phy-magnetism',  label:'Magnetism',                desc:'Magnetic fields, electromagnetism, motors, generators' },
+    ]
+  },
+  history: {
+    label: 'History',
+    icon: '📜',
+    teacher: 'History teacher',
+    syllabus: 'Singapore MOE',
+    topics: [
+      { key:'hist-singapore', label:'Singapore History',        desc:'Colonial era, Japanese occupation, self-governance, independence' },
+      { key:'hist-southeast', label:'Southeast Asia',           desc:'Nationalism, decolonisation, formation of modern states' },
+      { key:'hist-ww1',       label:'World War I',              desc:'Causes, key events, consequences, Treaty of Versailles' },
+      { key:'hist-ww2',       label:'World War II',             desc:'Rise of Hitler, Pacific War, Holocaust, aftermath' },
+      { key:'hist-coldwar',   label:'Cold War',                 desc:'USA vs USSR, proxy wars, arms race, Berlin Wall' },
+      { key:'hist-sources',   label:'Historical Sources',       desc:'Primary vs secondary sources, reliability, interpretation' },
+    ]
+  },
+  geography: {
+    label: 'Geography',
+    icon: '🌍',
+    teacher: 'Geography teacher',
+    syllabus: 'Singapore MOE',
+    topics: [
+      { key:'geo-weather',    label:'Weather & Climate',        desc:'Tropical climate, monsoons, rainfall patterns' },
+      { key:'geo-tectonic',   label:'Tectonic Hazards',         desc:'Earthquakes, volcanoes, plate tectonics' },
+      { key:'geo-rivers',     label:'Rivers & Coasts',          desc:'River processes, coastal erosion, landforms' },
+      { key:'geo-population', label:'Population',               desc:'Growth, distribution, migration, urbanisation' },
+      { key:'geo-food',       label:'Food Resources',           desc:'Food production, security, farming systems' },
+      { key:'geo-tourism',    label:'Tourism',                  desc:'Types of tourism, impact, sustainable tourism' },
+      { key:'geo-singapore',  label:'Singapore & Region',       desc:'Urban planning, land use, regional geography' },
+    ]
+  },
+  literature: {
+    label: 'Literature in English',
+    icon: '📖',
+    teacher: 'Literature teacher',
+    syllabus: 'Singapore MOE',
+    topics: [
+      { key:'lit-poetry',     label:'Poetry',                   desc:'Poetic devices, imagery, tone, theme analysis' },
+      { key:'lit-prose',      label:'Prose & Novels',           desc:'Character, plot, setting, narrative perspective' },
+      { key:'lit-drama',      label:'Drama',                    desc:'Dramatic techniques, stagecraft, dialogue, conflict' },
+      { key:'lit-unseen',     label:'Unseen Texts',             desc:'Close reading, textual analysis, inference' },
+      { key:'lit-essay',      label:'Essay Writing',            desc:'Structured literary essays, thesis, textual evidence' },
+    ]
+  },
+  social_studies: {
+    label: 'Social Studies',
+    icon: '🏫',
+    teacher: 'Social Studies teacher',
+    syllabus: 'Singapore MOE',
+    topics: [
+      { key:'ss-identity',    label:'Identity & Diversity',     desc:'Singapore identity, racial harmony, multiculturalism' },
+      { key:'ss-governance',  label:'Governance',               desc:'How Singapore is governed, citizenship, laws' },
+      { key:'ss-economy',     label:'Economy & Globalisation',  desc:'Trade, MNCs, globalisation, economic challenges' },
+      { key:'ss-environment', label:'Environment',              desc:'Sustainability, resource management, climate change' },
+      { key:'ss-regional',    label:'Regional & Global Issues', desc:'ASEAN, international relations, global challenges' },
+    ]
+  },
+  higher_chinese: {
+    label: 'Higher Chinese',
+    icon: '🈵',
+    teacher: 'Higher Chinese teacher',
+    syllabus: 'Singapore MOE',
+    topics: [
+      { key:'hcl-reading',    label:'Advanced Reading',         desc:'Complex comprehension passages, literary texts' },
+      { key:'hcl-writing',    label:'Advanced Writing',         desc:'Expository, argumentative, creative compositions' },
+      { key:'hcl-classical',  label:'Classical Chinese',        desc:'Classical texts, translation, literary appreciation' },
+      { key:'hcl-oral',       label:'Oral & Listening',         desc:'Advanced oral communication, listening tasks' },
+    ]
+  },
+  malay: {
+    label: 'Malay Language',
+    icon: '🇲🇾',
+    teacher: 'Malay Language teacher',
+    syllabus: 'Singapore MOE',
+    topics: [
+      { key:'malay-reading',  label:'Reading Comprehension',    desc:'Teks, peribahasa, soalan pemahaman' },
+      { key:'malay-writing',  label:'Writing',                  desc:'Karangan, surat, laporan' },
+      { key:'malay-grammar',  label:'Grammar',                  desc:'Tatabahasa, imbuhan, kata' },
+      { key:'malay-oral',     label:'Oral & Listening',         desc:'Perbualan, mendengar, bertutur' },
+    ]
+  },
+  tamil: {
+    label: 'Tamil Language',
+    icon: '🇮🇳',
+    teacher: 'Tamil Language teacher',
+    syllabus: 'Singapore MOE',
+    topics: [
+      { key:'tamil-reading',  label:'Reading Comprehension',    desc:'Reading passages, vocabulary, inference' },
+      { key:'tamil-writing',  label:'Writing',                  desc:'Compositions, formal and informal writing' },
+      { key:'tamil-grammar',  label:'Grammar',                  desc:'Sentence structure, tenses, word forms' },
+      { key:'tamil-oral',     label:'Oral & Listening',         desc:'Oral reading, conversation, listening' },
+    ]
+  },
+};
+
+// For backward compat — TOPICS still points to maths topics
+const TOPICS = SUBJECTS.mathematics.topics;
+
+const ALL_TOPICS = {
+  'Secondary 1': [
+    { name:'Numbers & Algebra',        sections:['Prime numbers & factors','Integers & negative numbers','Real numbers & estimation','Algebraic expressions','Linear equations','Inequalities','Ratio & proportion','Percentage','Rate & speed'] },
+    { name:'Geometry & Measurement',   sections:['Basic geometry & angles','Triangles & quadrilaterals','Polygons','Geometric constructions','Perimeter & area','Volume & surface area'] },
+    { name:'Statistics & Data Handling', sections:['Data collection & tables','Bar graphs & pictograms','Pie charts','Mean, median & mode','Stem & leaf plots','Probability basics'] },
+    { name:'Mixed Review',             sections:['Mixed review 1','Mixed review 2','Final challenge'] }
+  ],
+  'Secondary 2': [
+    { name:'Algebra',                  sections:['Expansion & factorisation','Quadratic expressions','Algebraic fractions','Simultaneous equations','Linear inequalities','Indices & surds','Sequences & patterns'] },
+    { name:'Geometry',                 sections:['Congruence & similarity','Pythagoras & trigonometry','Mensuration','Coordinate geometry','Vectors basics','Circle theorems'] },
+    { name:'Statistics',               sections:['Probability','Cumulative frequency','Standard deviation','Data analysis & interpretation'] }
+  ]
+};
+
+
+
+const QTYPES = [
+  { key:'mcq',   label:'Multiple choice (MCQ)' },
+  { key:'short', label:'Short answer' },
+  { key:'fill',  label:'Fill in the blank' },
+  { key:'work',  label:'Show working' }
+];
+
+
+
+/* ══════════════════════════════════════════
+   STATE
+══════════════════════════════════════════ */
+let curUser=null, curRole=null, curIdToken=null, userDoc=null;
+let progress={}, curSec=null, curSections=[], questions=[], userAns={}, aiScores={};
+let students=[], subjects=[];
+
+
+/* ══════════════════════════════════════════
+   AUTH STATE LISTENER
+══════════════════════════════════════════ */
+onAuthStateChanged(auth, async user => {
+  if (user) {
+    curUser = user;
+    curIdToken = await user.getIdToken();
+    try {
+      const ref = doc(db,'users',user.uid);
+      const snap = await getDoc(ref);
+      if (snap.exists()) {
+        userDoc = snap.data();
+        curRole = userDoc.role || 'student';
+        progress = userDoc.progress || {};
+      } else {
+        // Doc not found — might be a race condition right after registration.
+        // Wait 1.5s and retry before creating a fallback student doc.
+        await new Promise(r => setTimeout(r, 1500));
+        const snap2 = await getDoc(doc(db,'users',user.uid));
+        if (snap2.exists()) {
+          userDoc = snap2.data();
+          curRole = userDoc.role || 'student';
+          progress = userDoc.progress || {};
+        } else {
+          // Truly no doc — create a minimal one
+          userDoc = { email: user.email, name: user.displayName||user.email.split('@')[0], role:'student', grade:'Secondary 1', progress:{}, createdAt: serverTimestamp(), approved: true };
+          try { await setDoc(doc(db,'users',user.uid), userDoc); } catch(e2) { console.warn('Could not create user doc:', e2.message); }
+          curRole = 'student';
+          progress = {};
+        }
+      }
+    } catch(e) {
+      // Firestore unreachable — still let user in as student
+      console.warn('Firestore error:', e.message);
+      curRole = 'student';
+      progress = {};
+      userDoc = { name: user.displayName||user.email, grade:'Secondary 1' };
+    }
+    updateNav();
+    if (curRole==='admin') { showScreen('s-crm'); loadCRM(); }
+    else if (curRole==='teacher') { showScreen('s-crm'); loadCRM(); }
+    else { await buildStudentHome(); showScreen('s-home'); }
+  } else {
+    curUser=null; curRole=null; curIdToken=null; userDoc=null; progress={};
+    updateNav();
+    showScreen('s-auth');
+  }
+});
+
+function updateNav() {
+  const el = id => document.getElementById(id);
+  if (curUser) {
+    el('nav-user').textContent = curUser.displayName||curUser.email;
+    el('nav-logout').style.display='block';
+    if (curRole==='admin'||curRole==='teacher') {
+      el('nav-crm').style.display='block';
+      el('nav-crm').textContent = curRole==='admin'?'⚙ Admin CRM':'📋 Dashboard';
+    } else {
+      el('nav-crm').style.display='none';
+    }
+    el('nav-home-btn').style.display = curRole==='student'?'block':'none';
+  } else {
+    el('nav-user').textContent='';
+    el('nav-logout').style.display='none';
+    el('nav-crm').style.display='none';
+    el('nav-home-btn').style.display='none';
+  }
+}
+
+/* ══════════════════════════════════════════
+   AUTH FLOWS
+══════════════════════════════════════════ */
+window.switchTab = t => {
+  ['login','register'].forEach(x => {
+    document.getElementById('tab-'+x).classList.toggle('active',x===t);
+    document.getElementById('auth-'+x).style.display = x===t?'block':'none';
+  });
+  document.getElementById('auth-alert').style.display='none';
+};
+
+window.doLogin = async () => {
+  const email=v('login-email'), pass=v('login-pass');
+  if(!email||!pass){ showAlert('auth-alert','err','Please enter email and password.'); return; }
+  dis('btn-login');
+  try { await signInWithEmailAndPassword(auth,email,pass); }
+  catch(e){ showAlert('auth-alert','err',friendlyErr(e.code)); ena('btn-login'); }
+};
+
+window.doRegister = async () => {
+  const name=v('reg-name'), email=v('reg-email'), pass=v('reg-pass'), pass2=v('reg-pass2');
+  const grade=v('reg-grade'), role=v('reg-role');
+  if(!name){ showAlert('auth-alert','err','Please enter your name.'); return; }
+  if(!email){ showAlert('auth-alert','err','Please enter your email.'); return; }
+  if(!grade){ showAlert('auth-alert','err','Please select your grade.'); return; }
+  if(!pass){ showAlert('auth-alert','err','Please enter a password.'); return; }
+  if(pass!==pass2){ showAlert('auth-alert','err','Passwords do not match.'); return; }
+  if(pass.length<6){ showAlert('auth-alert','err','Password must be at least 6 characters.'); return; }
+  dis('btn-register');
+  showAlert('auth-alert','info','Creating your account…');
+
+  // Step 1: create Firebase Auth account
+  let cred = null;
+  try {
+    cred = await createUserWithEmailAndPassword(auth, email, pass);
+  } catch(e) {
+    showAlert('auth-alert','err', friendlyErr(e.code));
+    ena('btn-register'); return;
+  }
+  try { await updateProfile(cred.user, {displayName: name}); } catch(e) {}
+
+  // Step 2: build user doc
+  const isTeacher = role === 'teacher';
+  const docData = {
+    email, name,
+    role: isTeacher ? 'teacher' : 'student',
+    grade, progress: {}, createdAt: serverTimestamp(),
+    approved: true
+  };
+
+  if (isTeacher) {
+    // Auto-generate teacher code from name + random suffix
+    const rawCode = name.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,5);
+    const suffix = Math.random().toString(36).slice(2,6).toUpperCase();
+    const teacherCode = (rawCode || 'TCH') + suffix;
+    docData.teacherCode = teacherCode;
+    // NOTE: teacher code is saved AFTER the user doc (see Step 3 below)
+    // because Firestore rules check the user's role via get(), which requires the user doc to exist first
+  } else {
+    // Student: teacher code is optional
+    const code = v('reg-student-teacher-code').trim().toUpperCase();
+    if (code) {
+      try {
+        const snap = await getDoc(doc(db,'config','teacherCodes'));
+        if (snap.exists() && snap.data()[code]) {
+          docData.teacherId = snap.data()[code].teacherId;
+        } else {
+          showAlert('auth-alert','warn','Teacher code not found — account created without teacher link.');
+        }
+      } catch(e) { /* non-critical — continue without linking */ }
+    }
+  }
+
+  // Step 3: save user profile
+  try {
+    await setDoc(doc(db,'users',cred.user.uid), docData);
+  } catch(e) {
+    const msg = /permission/i.test(e.message||e.code||'')
+      ? 'Account created but profile save failed — Firestore rules may be blocking this. Make sure you published the latest firestore.rules.'
+      : 'Profile save failed: ' + (e.message || e.code);
+    showAlert('auth-alert','err', msg);
+    ena('btn-register'); return;
+  }
+  // Step 4: if teacher, NOW save the teacher code (after user doc exists so rules pass)
+  if (isTeacher && docData.teacherCode) {
+    try {
+      await setDoc(doc(db,'config','teacherCodes'),
+        {[docData.teacherCode]: {teacherId: cred.user.uid, teacherName: name}},
+        {merge:true}
+      );
+    } catch(e) {
+      console.warn('Teacher code save failed:', e.message);
+      // Non-critical — teacher can still use the app, code visible in their profile
+    }
+  }
+  // onAuthStateChanged handles navigation
+};
+
+window.toggleTeacherCode = () => {
+  const role = v('reg-role');
+  const teacherField = document.getElementById('teacher-code-field');
+  const studentField = document.getElementById('student-teacher-code-field');
+  if(teacherField) teacherField.style.display = role === 'teacher' ? 'block' : 'none';
+  if(studentField) studentField.style.display = role === 'student' ? 'block' : 'none';
+};
+
+window.doLogout = () => signOut(auth);
+
+function friendlyErr(code) {
+  return({'auth/user-not-found':'No account found with this email.','auth/wrong-password':'Incorrect password.',
+    'auth/invalid-credential':'Incorrect email or password.','auth/email-already-in-use':'An account with this email already exists.',
+    'auth/weak-password':'Password must be at least 6 characters.','auth/invalid-email':'Please enter a valid email address.',
+    'auth/too-many-requests':'Too many attempts. Please wait and try again.'}[code]||'Something went wrong. Please try again.');
+}
+
+/* ══════════════════════════════════════════
+   CRM — ADMIN & TEACHER DASHBOARD
+══════════════════════════════════════════ */
+let crmTab = 'students';
+
+window.loadCRM = async () => {
+  // Set sensible default tab per role
+  if (curRole === 'teacher') {
+    if (crmTab === 'students' || crmTab === 'settings' || crmTab === 'apikeys') crmTab = 'linking';
+  } else if (curRole === 'admin') {
+    if (crmTab === 'linking') crmTab = 'students';
+  }
+  showCRMTab(crmTab);
+  // Admins: also pre-load the Teachers tab data so it's ready
+  if (curRole === 'admin') {
+    setTimeout(() => loadSettings(), 100);
+  }
+};
+
+window.showCRMTab = async tab => {
+  crmTab = tab;
+  ['students','linking','subjects','apikeys','settings'].forEach(t => {
+    const btn = document.getElementById('crm-tab-'+t);
+    if(btn) btn.classList.toggle('active', t===tab);
+    const panel = document.getElementById('crm-panel-'+t);
+    if(panel) panel.style.display = t===tab?'block':'none';
+  });
+  // hide apikeys tab for non-admins
+  const keyTab = document.getElementById('crm-tab-apikeys');
+  if(keyTab) keyTab.style.display = curRole==='admin'?'':'none';
+  // settings tab: visible to admin only (teachers use the linking tab instead)
+  const settTab = document.getElementById('crm-tab-settings');
+  if(settTab) settTab.style.display = curRole==='admin'?'':'none';
+
+  if(tab==='students') await loadStudents();
+  if(tab==='linking') await loadLinking();
+  if(tab==='subjects') await loadSubjects();
+  if(tab==='apikeys' && curRole==='admin') await loadApiKeys();
+  if(tab==='settings') await loadSettings();
+};
+
+/* ── Students panel ── */
+async function loadStudents() {
+  document.getElementById('crm-panel-students').innerHTML = '<div class="spinner-wrap"><div class="spinner"></div>Loading students…</div>';
+  try {
+    const snap = await getDocs(collection(db,'users'));
+    students = [];
+    snap.forEach(d => { const dat=d.data(); if(dat.role==='student') {
+      // Teachers only see their linked students
+      if(curRole === 'teacher' && dat.teacherId !== curUser.uid) return;
+      students.push({id:d.id,...dat});
+    }});
+    renderStudents();
+  } catch(e) {
+    document.getElementById('crm-panel-students').innerHTML = '<p style="color:var(--err);padding:1rem">'+esc(e.message)+'</p>';
+  }
+}
+
+function renderStudents() {
+  const total = students.length;
+  const avgDone = total?Math.round(students.reduce((a,s)=>a+Object.keys(s.progress||{}).length,0)/total):0;
+  const allScores = students.flatMap(s=>Object.values(s.progress||{}).map(p=>p.score));
+  const avgScore = allScores.length?Math.round(allScores.reduce((a,b)=>a+b,0)/allScores.length/30*100):0;
+
+  let html = '<div class="stats-row">';
+  html += stat(total,'Total students')+stat(avgDone,'Avg sections done')+stat(avgScore+'%','Avg score')+stat(34,'Total sections (default)');
+  html += '</div>';
+  html += '<div class="filter-bar"><input id="stu-search" placeholder="Search name or email…" oninput="filterStudents()" />';
+  html += '<select onchange="filterStudents()" id="stu-grade"><option value="">All grades</option>'+GRADES.map(g=>'<option>'+g+'</option>').join('')+'</select>';
+  html += '<button class="btn btn-sec btn-sm" onclick="loadStudents()">↻ Refresh</button></div>';
+
+  if(!total){ html+='<div class="spinner-wrap" style="padding:2rem"><p style="color:var(--text2)">No students yet.</p></div>'; }
+  else {
+    html += '<div class="tbl-wrap"><table id="stu-table"><thead><tr><th>Name</th><th>Grade</th><th>Email</th><th>Progress</th><th>Avg score</th><th>Last active</th><th></th></tr></thead><tbody>';
+    students.forEach((s,i) => {
+      const prog=s.progress||{}, done=Object.keys(prog).length;
+      const scores=Object.values(prog).map(p=>p.score);
+      const avg=scores.length?Math.round(scores.reduce((a,b)=>a+b,0)/scores.length/30*100):null;
+      const pctBadge=avg===null?'<span style="color:var(--text3);font-size:12px">—</span>':`<span class="badge ${avg>=75?'badge-ok':avg>=50?'badge-warn':'badge-err'}">${avg}%</span>`;
+      const last=s.lastActive?.toDate?s.lastActive.toDate().toLocaleDateString('en-SG'):'—';
+      const dots=Array.from({length:34},(_,j)=>`<div class="dot${prog[j]?' done':''}" title="Section ${j+1}"></div>`).join('');
+      html += `<tr data-name="${(s.name||'').toLowerCase()}" data-email="${(s.email||'').toLowerCase()}" data-grade="${(s.grade||'').toLowerCase()}" onclick="toggleStudent(${i})" style="cursor:pointer">
+        <td><strong>${esc(s.name||'—')}</strong></td>
+        <td><span class="badge badge-info">${esc(s.grade||'—')}</span></td>
+        <td style="font-size:12px;color:var(--text2)">${esc(s.email||'')}</td>
+        <td><div class="dots">${dots}</div><div style="font-size:11px;color:var(--text2);margin-top:3px">${done}/34</div></td>
+        <td>${pctBadge}</td>
+        <td style="font-size:12px;color:var(--text2)">${last}</td>
+        <td>${curRole==='admin' || (curRole==='teacher' && s.teacherId===curUser.uid) ? `<button class="btn btn-err btn-sm" onclick="event.stopPropagation();confirmDeleteStudent('${s.id}','${esc(s.name||s.email)}')">Remove</button>` : '—'}</td>
+      </tr>`;
+      // expand row
+      html += `<tr class="expand-row"><td colspan="7" style="padding:0"><div class="expand-inner" id="expand-${i}">`;
+      html += `<div style="font-size:12px;font-weight:600;color:var(--text2);margin-bottom:8px">Section breakdown for ${esc(s.name||'')}</div>`;
+      html += '<div class="prog-grid">';
+      const secAll=[]; ALL_TOPICS['Secondary 1']?.forEach(t=>t.sections.forEach(s=>secAll.push(s))); secAll.push('Mixed review 1','Mixed review 2','Final challenge','Bonus: timed sprint');
+      secAll.forEach((sn,j)=>{const p=prog[j];if(p){const numQ=p.numQ||30;const sc=Math.round(p.score/numQ*100);html+=`<div class="prog-sec"><div class="prog-sec-name">${esc(sn)}</div><div class="prog-sec-score" style="color:${sc>=75?'var(--ok)':sc>=50?'var(--warn)':'var(--err)'}">${p.score}/${numQ} (${sc}%)</div></div>`;}});
+      if(!Object.keys(prog).length) html+='<span style="color:var(--text3);font-size:12px">No sections completed yet.</span>';
+      html += '</div></div></td></tr>';
+    });
+    html += '</tbody></table></div>';
+  }
+  document.getElementById('crm-panel-students').innerHTML = html;
+}
+
+window.toggleStudent = i => {
+  const el = document.getElementById('expand-'+i);
+  if(el) el.classList.toggle('open');
+};
+
+window.filterStudents = () => {
+  const q=(document.getElementById('stu-search')?.value||'').toLowerCase();
+  const g=(document.getElementById('stu-grade')?.value||'').toLowerCase();
+  document.querySelectorAll('#stu-table tbody tr').forEach((row,i) => {
+    if(row.classList.contains('expand-row')){row.style.display='';return;}
+    const nm=row.dataset.name||'', em=row.dataset.email||'', gr=row.dataset.grade||'';
+    const match=(nm.includes(q)||em.includes(q))&&(g===''||gr===g);
+    row.style.display=match?'':'none';
+    const next=row.nextElementSibling;
+    if(next&&next.classList.contains('expand-row')) next.style.display=match?'':'none';
+  });
+};
+
+window.confirmDeleteStudent = (uid,name) => {
+  document.getElementById('del-name').textContent=name;
+  document.getElementById('del-uid').value=uid;
+  document.getElementById('modal-del').classList.add('open');
+};
+window.closeModal = id => document.getElementById(id).classList.remove('open');
+window.doDeleteStudent = async () => {
+  const uid=document.getElementById('del-uid').value;
+  // Safety: teachers can only delete their own students
+  const student = students.find(s=>s.id===uid);
+  if(curRole==='teacher' && (!student || student.teacherId !== curUser.uid)){
+    alert('You can only remove your own students.');
+    return;
+  }
+  try{ await deleteDoc(doc(db,'users',uid)); closeModal('modal-del'); await loadStudents(); }
+  catch(e){ alert('Error: '+e.message); }
+};
+
+/* ── Subjects panel ── */
+async function loadSubjects() {
+  document.getElementById('crm-panel-subjects').innerHTML='<div class="spinner-wrap"><div class="spinner"></div>Loading…</div>';
+  try {
+    const snap = await getDocs(query(collection(db,'subjects'),orderBy('createdAt','desc')));
+    subjects=[];
+    snap.forEach(d=>{
+      const sub={id:d.id,...d.data()};
+      // Teachers only see their own subjects
+      if(curRole==='teacher' && sub.createdBy !== curUser.uid) return;
+      subjects.push(sub);
+    });
+    renderSubjects();
+  } catch(e) {
+    document.getElementById('crm-panel-subjects').innerHTML='<p style="color:var(--err);padding:1rem">'+esc(e.message)+'</p>';
+  }
+}
+
+function renderSubjects() {
+  let html='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem"><span style="font-size:13px;color:var(--text2)">'+subjects.length+' subject'+(subjects.length!==1?'s':'')+' configured</span><button class="btn btn-pri btn-sm" onclick="openSubjectModal()">+ Add subject</button></div>';
+  if(!subjects.length){
+    html+='<div class="spinner-wrap" style="padding:2rem"><p style="color:var(--text2)">No subjects yet. Click "+ Add subject" to create one.</p></div>';
+  } else {
+    html+='<div class="subject-grid">';
+    subjects.forEach(s=>{
+      const gradeChips=(s.grades||[]).map(g=>`<span class="chip">${esc(g)}</span>`).join('');
+      const secBadges=(s.sections||[]).map(sec=>`<span class="chip chip-sec">${esc(sec.name||(sec.topics||[]).map(k=>TOPICS.find(t=>t.key===k)?.label||k).join(' + '))}</span>`).join('');
+      html+=`<div class="subject-card">
+        <button class="sc-del" onclick="deleteSubject('${s.id}','${esc(s.name)}')">×</button>
+        <h4>${esc(s.name)}</h4>
+        <p>${esc(s.description||'')}</p>
+        ${(s.sections||[]).length?`<div class="chip-wrap" style="margin-bottom:6px">${secBadges}</div>`:''}
+        <div class="chip-wrap">${gradeChips}</div>
+        <div class="sc-actions">
+          <span class="badge badge-info">${(s.sections||[]).length} section${(s.sections||[]).length!==1?'s':''}</span>
+          <span class="badge badge-gray">${esc(s.provider||'openai')}</span>
+        </div>
+        <div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap">
+          <button class="btn btn-pri btn-sm" onclick="assignSubjectToStudents('${s.id}','${esc(s.name)}')">👥 Assign students</button>
+          <button class="btn btn-sec btn-sm" onclick="openSubjectModal('${s.id}')">Edit</button>
+          <button class="btn btn-err btn-sm" onclick="deleteSubject('${s.id}','${esc(s.name)}')">Delete</button>
+        </div>
+      </div>`;
+    });
+    html+='</div>';
+  }
+  document.getElementById('crm-panel-subjects').innerHTML=html;
+}
+
+window.openSubjectModal = () => {
+  document.getElementById('subj-name').value='';
+  document.getElementById('subj-desc').value='';
+  document.getElementById('subj-provider').value='openai';
+  document.getElementById('subj-id').value='';
+  // grade checkboxes
+  let chtml='';
+  GRADES.forEach(g=>{ chtml+=`<label style="font-size:13px;display:flex;align-items:center;gap:6px;cursor:pointer;padding:6px 8px;background:var(--bg);border:.5px solid var(--border);border-radius:6px"><input type="checkbox" value="${g}" class="grade-cb" style="width:14px;height:14px;flex-shrink:0;accent-color:var(--ok)" /> ${g}</label>`; });
+  document.getElementById('subj-grades').innerHTML=chtml;
+  document.getElementById('modal-subject').classList.add('open');
+};
+
+let subjectSections=[]; // temp sections for subject modal
+
+window.addSectionRow = (sec) => {
+  if(!sec) sec={name:'',topics:[],questionTypes:['mcq','short','fill'],numQuestions:30,assignedStudents:[]};
+  subjectSections.push(sec);
+  renderSectionsList();
+};
+
+window.removeSectionRow = (idx) => {
+  subjectSections.splice(idx,1);
+  renderSectionsList();
+};
+
+window.renderSectionsList = (subjectKeyOverride) => {
+  const el=document.getElementById('subj-sections-list');
+  if(!subjectSections.length){
+    el.innerHTML='<div style="font-size:12px;color:var(--text3);padding:8px 0">No sections added yet. Click "+ Add section" below.</div>';
+    return;
+  }
+  const subKey = subjectKeyOverride || document.getElementById('subj-subject-key')?.value || 'mathematics';
+  const subTopics = (SUBJECTS[subKey] || SUBJECTS.mathematics).topics;
+  let html='';
+  subjectSections.forEach((s,i)=>{
+    const topicCheckboxes=subTopics.map(t=>`<label><input type="checkbox" value="${t.key}" class="sec-topic-${i}" ${(s.topics||[]).includes(t.key)?'checked':''} onchange="updateSectionTopics(${i})" /> ${t.label}</label>`).join('');
+    const stuOpts=students.map(st=>`<option value="${st.id}" ${(s.assignedStudents||[]).includes(st.id)?'selected':''}>${esc(st.name||st.email)}</option>`).join('');
+    const secNumQ=`sec-numq-${i}`, secStu=`sec-stu-${i}`;
+    const selectedTopics=(s.topics||[]).map(k=>TOPICS.find(t=>t.key===k)?.label||k).join(', ');
+    html+=`<div class="sec-row">
+      <div class="sec-row-header">
+        <input type="number" id="${secNumQ}" class="sec-qty" value="${s.numQuestions||30}" min="1" max="100" onchange="subjectSections[${i}].numQuestions=parseInt(this.value)||30" />
+        <div class="sec-topics-info">Topics: <b>${selectedTopics||'<span style="color:var(--err)">select below</span>'}</b></div>
+        <button class="btn btn-err btn-sm" onclick="removeSectionRow(${i})" style="padding:4px 10px;font-size:16px;line-height:1">×</button>
+      </div>
+      <div class="sec-label">Select topics for this section:</div>
+      <div class="sec-checkboxes">${topicCheckboxes}</div>
+      <div class="sec-label">Question types:</div>
+      <div class="sec-checkboxes">${QTYPES.map(q=>`<label><input type="checkbox" class="sec-qtype-${i}" value="${q.key}" ${s.questionTypes.includes(q.key)?'checked':''} onchange="updateQTypes(${i})" /> ${q.label}</label>`).join('')}</div>
+      <div class="sec-label">Assign to specific students <span style="font-weight:400;color:var(--text3)">(leave all unchecked = all linked students)</span>:</div>
+      <select id="${secStu}" multiple onchange="updateAssignedStudents(${i})">${stuOpts}</select>
+    </div>`;
+  });
+  el.innerHTML=html;
+};
+
+window.updateSectionTopics = idx => {
+  const checked=[...document.querySelectorAll('.sec-topic-'+idx+':checked')].map(c=>c.value);
+  subjectSections[idx].topics=checked.length?checked:[];
+  renderSectionsList(); // re-render to update topic label
+};
+
+window.updateQTypes = idx => {
+  const checked=[...document.querySelectorAll('.sec-qtype-'+idx+':checked')].map(c=>c.value);
+  subjectSections[idx].questionTypes=checked.length?checked:['mcq'];
+};
+
+window.updateAssignedStudents = idx => {
+  const selected=[...document.querySelectorAll('#sec-stu-'+idx+' option:checked')].map(o=>o.value);
+  subjectSections[idx].assignedStudents=selected;
+};
+
+/* populate subject dropdown */
+function populateSubjectDropdown(selectedKey) {
+  const sel = document.getElementById('subj-subject-key');
+  if (!sel) return;
+  sel.innerHTML = '<option value="">Select a subject…</option>';
+  Object.entries(SUBJECTS).forEach(([key, sub]) => {
+    const opt = document.createElement('option');
+    opt.value = key;
+    opt.textContent = sub.icon + ' ' + sub.label;
+    if (key === selectedKey) opt.selected = true;
+    sel.appendChild(opt);
+  });
+}
+
+window.onSubjectKeyChange = () => {
+  const key = document.getElementById('subj-subject-key')?.value;
+  if (!key) return;
+  const sub = SUBJECTS[key];
+  if (!sub) return;
+  // Auto-fill name if blank
+  const nameInp = document.getElementById('subj-name');
+  if (nameInp && !nameInp.value) nameInp.placeholder = sub.label;
+  // Re-render sections list with correct topics
+  subjectSections = [];
+  renderSectionsList(key);
+};
+
+window.openSubjectModal = (editId) => {
+  document.getElementById('subj-name').value='';
+  document.getElementById('subj-desc').value='';
+  document.getElementById('subj-provider').value='nvidia';
+  document.getElementById('subj-id').value='';
+  populateSubjectDropdown(editId ? (subjects.find(s=>s.id===editId)?.subjectKey||'mathematics') : 'mathematics');
+  // grade checkboxes
+  let chtml='';
+  GRADES.forEach(g=>{ chtml+=`<label style="font-size:13px;display:flex;align-items:center;gap:6px;cursor:pointer;padding:6px 8px;background:var(--bg);border:.5px solid var(--border);border-radius:6px"><input type="checkbox" value="${g}" class="grade-cb" style="width:14px;height:14px;flex-shrink:0;accent-color:var(--ok)" /> ${g}</label>`; });
+  document.getElementById('subj-grades').innerHTML=chtml;
+  // load linked students for assignment dropdown
+  if(curRole==='teacher'){
+    students=[];
+    getDocs(collection(db,'users')).then(snap=>{
+      snap.forEach(d=>{const dat=d.data();if(dat.role==='student'&&dat.teacherId===curUser.uid)students.push({id:d.id,...dat});});
+      subjectSections=[];
+      if(editId){
+        const sub=subjects.find(s=>s.id===editId);
+        if(sub){
+          document.getElementById('subj-name').value=sub.name||'';
+          document.getElementById('subj-desc').value=sub.description||'';
+          document.getElementById('subj-provider').value=sub.provider||'openai';
+          document.getElementById('subj-id').value=sub.id;
+          sub.grades?.forEach(g=>{const cb=document.querySelector(`.grade-cb[value="${g}"]`);if(cb)cb.checked=true;});
+          subjectSections=(sub.sections||[]).map(s=>({...s}));
+        }
+      }
+      renderSectionsList();
+    });
+  } else {
+    students=[];
+    subjectSections=[];
+    renderSectionsList();
+  }
+  document.getElementById('modal-subject').classList.add('open');
+};
+
+window.saveSubject = async () => {
+  const subjectKey = document.getElementById('subj-subject-key')?.value || 'mathematics';
+  const subInfo = SUBJECTS[subjectKey] || SUBJECTS.mathematics;
+  const customName = v('subj-name');
+  const name = customName || subInfo.label;
+  const desc=v('subj-desc'), provider='nvidia';
+  if(!subjectKey){ alert('Please select a subject.'); return; }
+  const grades=[...document.querySelectorAll('.grade-cb:checked')].map(c=>c.value);
+  const existId=v('subj-id');
+  // Filter out invalid sections
+  const validSections=subjectSections.filter(s=>s.topics?.length);
+  const data={ name,description:desc,provider,grades,sections:validSections,createdAt:serverTimestamp(),createdBy:curUser.uid };
+  try {
+    if(existId) await updateDoc(doc(db,'subjects',existId),{name,description:desc,provider,grades,sections:validSections});
+    else await addDoc(collection(db,'subjects'),data);
+    closeModal('modal-subject');
+    await loadSubjects();
+  } catch(e){ alert('Error: '+e.message); }
+};
+
+window.deleteSubject = async (id,name) => {
+  if(!confirm('Delete subject "'+name+'"?')) return;
+  await deleteDoc(doc(db,'subjects',id));
+  await loadSubjects();
+};
+
+/* ── API Keys panel (admin only) ── */
+async function loadApiKeys() {
+  const panel=document.getElementById('crm-panel-apikeys');
+  panel.innerHTML='<div class="spinner-wrap"><div class="spinner"></div>Loading…</div>';
+  // fetch stored keys from Firestore (masked)
+  let stored={};
+  try {
+    const snap=await getDoc(doc(db,'config','apiKeys'));
+    if(snap.exists()) stored=snap.data();
+  } catch(e){}
+
+  let html='<div style="margin-bottom:1rem;font-size:13px;color:var(--text2)">API keys are stored securely in Firestore and only sent server-side. They are never exposed to students or teachers.</div>';
+  html+='<div class="key-grid">';
+  Object.entries(PC).forEach(([key,cfg])=>{
+    const hasKey=!!stored[key];
+    html+=`<div class="key-card">
+      <div class="key-card-head">
+        <span class="key-icon">${cfg.icon}</span>
+        <div><div class="key-card-name">${cfg.label}</div><div class="key-card-model">${cfg.model}</div></div>
+        <div class="key-status"><span class="badge ${hasKey?'badge-ok':'badge-err'}">${hasKey?'Configured':'Not set'}</span></div>
+      </div>
+      <div class="key-inp-row">
+        <input type="password" id="apikey-${key}" placeholder="${hasKey?'••••••••••••••• (saved)':'Paste API key here…'}" autocomplete="off" />
+        <button class="btn btn-pri btn-sm" onclick="saveApiKey('${key}')">Save</button>
+        ${hasKey?`<button class="btn btn-err btn-sm" onclick="deleteApiKey('${key}')">×</button>`:''}
+      </div>
+      <div class="key-note">${cfg.label} key — stored in Firestore /config/apiKeys, never visible to users.</div>
+    </div>`;
+  });
+  html+='</div>';
+  html+='<div id="key-alert" class="alert" style="max-width:400px"></div>';
+  panel.innerHTML=html;
+}
+
+window.saveApiKey = async provider => {
+  const val=document.getElementById('apikey-'+provider)?.value.trim();
+  if(!val||val.length<8){ showAlert('key-alert','err','Please enter a valid API key.'); return; }
+  try {
+    await setDoc(doc(db,'config','apiKeys'),{[provider]:val},{merge:true});
+    showAlert('key-alert','ok','✓ '+PC[provider].label+' key saved.');
+    await loadApiKeys();
+  } catch(e){ showAlert('key-alert','err','Error: '+e.message); }
+};
+
+window.deleteApiKey = async provider => {
+  if(!confirm('Remove '+PC[provider].label+' API key?')) return;
+  try {
+    const ref=doc(db,'config','apiKeys');
+    const snap=await getDoc(ref);
+    if(snap.exists()){
+      const data=snap.data(); delete data[provider];
+      await setDoc(ref,data);
+    }
+    await loadApiKeys();
+  } catch(e){ alert('Error: '+e.message); }
+};
+
+/* ── Teacher settings (own profile + linked students) ── */
+/* ══════════════════════════════════════════
+   LINKING PANEL — teacher ↔ student
+══════════════════════════════════════════ */
+async function loadLinking() {
+  const panel = document.getElementById('crm-panel-linking');
+  panel.innerHTML = '<div class="spinner-wrap"><div class="spinner"></div>Loading…</div>';
+  try {
+    let html = '';
+
+    if (curRole === 'teacher' || curRole === 'admin') {
+      // ── Teacher code display ──
+      const myCode = userDoc?.teacherCode;
+      html += '<div class="section-head">Your teacher code</div>';
+      html += '<div style="background:var(--bg2);border:.5px solid var(--border);border-radius:var(--r);padding:1rem 1.25rem;margin-bottom:.75rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">';
+      if (myCode) {
+        html += `<div>
+          <div style="font-size:11px;color:var(--text2);margin-bottom:4px;text-transform:uppercase;letter-spacing:.05em">Share this with your students</div>
+          <div style="font-size:2rem;font-weight:700;letter-spacing:4px;font-family:monospace;color:var(--text)">${esc(myCode)}</div>
+        </div>
+        <button class="btn btn-sec btn-sm" onclick="navigator.clipboard.writeText('${esc(myCode)}').then(()=>alert('Copied!'))">📋 Copy code</button>`;
+      } else {
+        html += '<div style="font-size:13px;color:var(--text2)">No teacher code set. Registering as Teacher auto-generates one.</div>';
+      }
+      html += '</div>';
+      html += '<div style="font-size:12px;color:var(--text3);margin-bottom:1.75rem">Students enter this code when they register, or you can add them manually below.</div>';
+
+      // ── Link by email ──
+      html += '<div class="section-head">Add student by email</div>';
+      html += '<div style="display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap">';
+      html += '<input type="email" id="link-student-email" placeholder="Enter student email address…" style="flex:1;min-width:200px;border:.5px solid var(--border2);border-radius:var(--r);padding:9px 13px;font-size:14px;color:var(--text);background:var(--bg)" onkeydown="if(event.key===&quot;Enter&quot;)linkStudentByEmail()" />';
+      html += '<button class="btn btn-pri" onclick="linkStudentByEmail()">Link student →</button>';
+      html += '</div>';
+      html += '<div id="link-student-msg" class="alert" style="display:none;margin-bottom:1rem"></div>';
+
+      // ── Linked students ──
+      const snap = await getDocs(collection(db,'users'));
+      let linked = [];
+      snap.forEach(d => {
+        const dat = d.data();
+        if (dat.role === 'student' && dat.teacherId === curUser.uid) linked.push({id:d.id,...dat});
+      });
+
+      html += `<div class="section-head" style="margin-top:1.5rem">Linked students <span style="font-weight:400;color:var(--text3)">(${linked.length})</span></div>`;
+
+      if (!linked.length) {
+        html += `<div style="background:var(--bg2);border:.5px solid var(--border);border-radius:var(--r);padding:1.5rem;text-align:center;color:var(--text2);font-size:13px">
+          <div style="font-size:1.5rem;margin-bottom:8px">👩‍🎓</div>
+          No students linked yet.<br>Share your teacher code or add a student by email above.
+        </div>`;
+      } else {
+        // Load subjects for assignment
+        const subjSnap = await getDocs(query(collection(db,'subjects'),orderBy('createdAt','desc')));
+        let teacherSubjects = [];
+        subjSnap.forEach(d => { const dat=d.data(); if(dat.createdBy===curUser.uid) teacherSubjects.push({id:d.id,...dat}); });
+
+        html += '<div style="display:flex;flex-direction:column;gap:8px">';
+        linked.forEach(s => {
+          const done = Object.keys(s.progress||{}).length;
+          const scores = Object.values(s.progress||{}).map(p=>p.score);
+          const avg = scores.length ? Math.round(scores.reduce((a,b)=>a+b,0)/scores.length/30*100) : null;
+          const assignedSections = (s.assignedSections||[]).map(as => {
+            const sub = teacherSubjects.find(ts=>ts.id===as.subjectId);
+            const sec = sub?.sections?.[as.sectionIndex];
+            return sub ? `${sub.name}: ${sec?.name||'Section '+(as.sectionIndex+1)}` : null;
+          }).filter(Boolean);
+
+          html += `<div style="background:var(--bg);border:.5px solid var(--border);border-radius:var(--r);padding:14px 16px">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+              <div style="flex:1;min-width:160px">
+                <div style="font-size:14px;font-weight:600">${esc(s.name||'—')} <span class="badge badge-info" style="font-size:10px;vertical-align:middle">${esc(s.grade||'—')}</span></div>
+                <div style="font-size:12px;color:var(--text2);margin-top:2px">${esc(s.email)}</div>
+                <div style="font-size:11px;color:var(--text3);margin-top:4px">${done} sections done${avg!==null?' · avg score '+avg+'%':''}</div>
+                ${assignedSections.length ? `<div style="font-size:11px;color:var(--text2);margin-top:4px">📌 ${assignedSections.join(' | ')}</div>` : ''}
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;flex-shrink:0">
+                <button class="btn btn-sec btn-sm" onclick="editStudentSections('${s.id}','${esc(s.name||s.email)}')">📋 Assign sections</button>
+                <button class="btn btn-err btn-sm" onclick="unlinkStudent('${s.id}','${esc(s.name||s.email)}')">Unlink</button>
+              </div>
+            </div>
+          </div>`;
+        });
+        html += '</div>';
+      }
+    }
+
+    panel.innerHTML = html || '<p style="color:var(--text2)">Nothing to show.</p>';
+  } catch(e) {
+    panel.innerHTML = '<div style="color:var(--err);padding:1rem;font-size:13px">Error: ' + esc(e.message) + '</div>';
+    console.error('loadLinking error:', e);
+  }
+}
+
+async function loadSettings() {
+  const panel=document.getElementById('crm-panel-settings');
+  panel.innerHTML='<div class="spinner-wrap"><div class="spinner"></div>Loading…</div>';
+  try {
+    let html = '';
+
+    if (curRole === 'teacher') {
+      // ── TEACHER VIEW ──────────────────────────────────────
+      // Show teacher code
+      const myCode = userDoc?.teacherCode || '(not set)';
+      html += '<div class="section-head">Your teacher code</div>';
+      html += '<div style="background:var(--bg2);border:.5px solid var(--border);border-radius:var(--r);padding:1rem;margin-bottom:.5rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap">';
+      html += '<div style="font-size:13px;color:var(--text2)">Share this code with your students:</div>';
+      html += `<div style="font-size:1.5rem;font-weight:700;letter-spacing:3px;font-family:monospace;color:var(--text)">${esc(myCode)}</div>`;
+      html += '</div>';
+      html += '<div style="font-size:12px;color:var(--text3);margin-bottom:1.5rem">Students enter this code when they register, or you can link them manually below.</div>';
+
+      // Link by email
+      html += '<div class="section-head">Link student by email</div>';
+      html += '<div style="display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap">';
+      html += '<input type="email" id="link-student-email" placeholder="student@email.com" style="flex:1;min-width:180px;border:.5px solid var(--border2);border-radius:var(--r);padding:9px 12px;font-size:13px;color:var(--text);background:var(--bg)" />';
+      html += '<button class="btn btn-pri" onclick="linkStudentByEmail()" style="flex-shrink:0">Link student</button>';
+      html += '</div>';
+      html += '<div id="link-student-msg" class="alert" style="display:none;margin-bottom:12px"></div>';
+
+      // Linked students
+      const snap = await getDocs(collection(db,'users'));
+      let linked = [];
+      snap.forEach(d => { const dat = d.data(); if(dat.role==='student' && dat.teacherId===curUser.uid) linked.push({id:d.id,...dat}); });
+      html += '<div class="section-head" style="margin-top:1.5rem">Linked students (' + linked.length + ')</div>';
+      if (!linked.length) {
+        html += '<p style="color:var(--text2);font-size:13px;padding:.75rem 0">No students linked yet. Share your teacher code or link by email above.</p>';
+      } else {
+        const subjSnap = await getDocs(query(collection(db,'subjects'),orderBy('createdAt','desc')));
+        let teacherSubjects = [];
+        subjSnap.forEach(d => { const dat=d.data(); if(dat.createdBy===curUser.uid) teacherSubjects.push({id:d.id,...dat}); });
+        linked.forEach(s => {
+          const done = Object.keys(s.progress||{}).length;
+          const scores = Object.values(s.progress||{}).map(p=>p.score);
+          const avg = scores.length ? Math.round(scores.reduce((a,b)=>a+b,0)/scores.length/30*100) : null;
+          const assignedSections = (s.assignedSections||[]).map(as => {
+            const sub = teacherSubjects.find(ts=>ts.id===as.subjectId);
+            const sec = sub?.sections?.[as.sectionIndex];
+            return sub ? `${sub.name}: ${sec?.name||'Section '+(as.sectionIndex+1)}` : null;
+          }).filter(Boolean).join(', ') || 'None assigned';
+          html += `<div style="background:var(--bg2);border:.5px solid var(--border);border-radius:var(--r);padding:12px 14px;margin-bottom:8px">`;
+          html += `<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px">`;
+          html += `<div><strong style="font-size:14px">${esc(s.name||'—')}</strong> <span class="badge badge-info" style="font-size:10px">${esc(s.grade||'—')}</span><br>`;
+          html += `<span style="font-size:12px;color:var(--text2)">${esc(s.email)}</span><br>`;
+          html += `<span style="font-size:11px;color:var(--text3)">${done} sections done${avg!==null?' · avg '+avg+'%':''}</span></div>`;
+          html += `<div style="display:flex;gap:6px;flex-shrink:0;flex-wrap:wrap"><button class="btn btn-sec btn-sm" onclick="editStudentSections('${s.id}','${esc(s.name||s.email)}')">Assign sections</button><button class="btn btn-err btn-sm" onclick="unlinkStudent('${s.id}','${esc(s.name||s.email)}')">Unlink</button></div>`;
+          html += `</div>`;
+          html += `<div style="font-size:11px;color:var(--text3)">Sections: ${esc(assignedSections)}</div>`;
+          html += `</div>`;
+        });
+      }
+    }
+
+    if (curRole === 'admin') {
+      // ── ADMIN VIEW ────────────────────────────────────────
+      html += '<div class="section-head">Teacher accounts</div>';
+      // Verify admin role in Firestore (not just in memory)
+      const myDocSnap = await getDoc(doc(db,'users',curUser.uid));
+      const myActualRole = myDocSnap.exists() ? myDocSnap.data().role : null;
+      if (myActualRole !== 'admin') {
+        html += `<div style="background:var(--warn-bg);border:.5px solid var(--warn);border-radius:var(--r);padding:1rem;font-size:13px;color:var(--warn)">
+          <strong>Your Firestore role is "${myActualRole || 'not set'}" — not "admin".</strong><br><br>
+          To fix this: go to <a href="https://console.firebase.google.com/project/mathsec1-9e9ed/firestore/data" target="_blank" style="color:var(--info)">Firebase Console → Firestore → users collection</a>,
+          find your account document, and change the <code>role</code> field from "${myActualRole || 'student'}" to <strong>admin</strong> (lowercase).
+        </div>`;
+        panel.innerHTML = html; return;
+      }
+      let allSnap;
+      try {
+        allSnap = await getDocs(collection(db,'users'));
+      } catch(e) {
+        html += '<div style="color:var(--err);font-size:13px;padding:1rem 0">Could not load users: ' + esc(e.message) + '<br><br>Make sure the Firestore rules (firestore.rules file) are published in Firebase Console.</div>';
+        panel.innerHTML = html; return;
+      }
+
+      let teachers = [], students_all = [];
+      allSnap.forEach(d => {
+        const dat = d.data();
+        if (dat.role === 'teacher') teachers.push({id:d.id,...dat});
+        if (dat.role === 'student') students_all.push({id:d.id,...dat});
+      });
+
+      // Teacher accounts table
+      html += '<div class="section-head">Teacher accounts (' + teachers.length + ')</div>';
+      if (!teachers.length) {
+        html += '<p style="color:var(--text2);font-size:13px;padding:.75rem 0">No teacher accounts yet. Teachers register using the Teacher option on the sign-up form.</p>';
+      } else {
+        html += '<div class="tbl-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Grade</th><th>Teacher code</th><th>Students</th><th>Status</th><th>Action</th></tr></thead><tbody>';
+        teachers.forEach(t => {
+          const myStudents = students_all.filter(s => s.teacherId === t.id).length;
+          html += `<tr>
+            <td><strong>${esc(t.name||'—')}</strong></td>
+            <td style="font-size:12px;color:var(--text2)">${esc(t.email)}</td>
+            <td>${esc(t.grade||'—')}</td>
+            <td style="font-size:12px;font-family:monospace;letter-spacing:1px">${esc(t.teacherCode||'—')}</td>
+            <td style="font-size:13px">${myStudents}</td>
+            <td><span class="badge ${t.approved?'badge-ok':'badge-warn'}">${t.approved?'Approved':'Pending'}</span></td>
+            <td style="white-space:nowrap">
+              ${!t.approved?`<button class="btn btn-ok btn-sm" onclick="approveTeacher('${t.id}')">Approve</button> `:''}
+              <button class="btn btn-err btn-sm" onclick="removeTeacher('${t.id}','${esc(t.name||t.email)}')">Remove</button>
+            </td></tr>`;
+        });
+        html += '</tbody></table></div>';
+      }
+
+      // Student accounts summary
+      html += '<div class="section-head" style="margin-top:2rem">All students (' + students_all.length + ')</div>';
+      if (!students_all.length) {
+        html += '<p style="color:var(--text2);font-size:13px;padding:.75rem 0">No student accounts yet.</p>';
+      } else {
+        html += '<div class="tbl-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Grade</th><th>Teacher</th><th>Sections done</th></tr></thead><tbody>';
+        students_all.forEach(s => {
+          const teacher = teachers.find(t => t.id === s.teacherId);
+          const done = Object.keys(s.progress||{}).length;
+          html += `<tr>
+            <td><strong>${esc(s.name||'—')}</strong></td>
+            <td style="font-size:12px;color:var(--text2)">${esc(s.email)}</td>
+            <td>${esc(s.grade||'—')}</td>
+            <td style="font-size:12px;color:var(--text2)">${teacher?esc(teacher.name):'<span style="color:var(--text3)">Unlinked</span>'}</td>
+            <td>${done}</td></tr>`;
+        });
+        html += '</tbody></table></div>';
+      }
+    }
+
+    panel.innerHTML = html || '<p style="color:var(--text2);font-size:13px">Nothing to show.</p>';
+  } catch(e) {
+    panel.innerHTML = '<div style="color:var(--err);padding:1rem;font-size:13px">Error loading settings: ' + esc(e.message) + '</div>';
+    console.error('loadSettings error:', e);
+  }
+}
+
+window.approveTeacher=async id=>{await updateDoc(doc(db,'users',id),{approved:true});loadSettings();};
+window.removeTeacher=async(id,name)=>{if(!confirm('Remove '+name+'?'))return;await deleteDoc(doc(db,'users',id));loadSettings();};
+window.unlinkStudent=async(id,name)=>{if(!confirm('Unlink '+name+'?'))return;await updateDoc(doc(db,'users',id),{teacherId:null});loadSettings();};
+window.linkStudentByEmail=async()=>{const email=document.getElementById('link-student-email')?.value?.trim();const msgEl=document.getElementById('link-student-msg');if(!email){msgEl.className='alert err';msgEl.textContent='Please enter an email.';msgEl.style.display='block';return;}msgEl.style.display='none';const snap=await getDocs(collection(db,'users'));let found=null;snap.forEach(d=>{const dat=d.data();if(dat.role==='student'&&dat.email?.toLowerCase()===email.toLowerCase())found={id:d.id,...dat};});if(!found){msgEl.className='alert err';msgEl.textContent='No student account found with that email.';msgEl.style.display='block';return;}if(found.teacherId===curUser.uid){msgEl.className='alert info';msgEl.textContent='Student is already linked to you.';msgEl.style.display='block';return;}try{await updateDoc(doc(db,'users',found.id),{teacherId:curUser.uid});msgEl.className='alert ok';msgEl.textContent='✓ '+found.name+' linked successfully!';msgEl.style.display='block';document.getElementById('link-student-email').value='';loadSettings();}catch(e){msgEl.className='alert err';msgEl.textContent='Error: '+e.message;msgEl.style.display='block';}};
+/* Assign a subject's sections to students — from the subject card */
+window.assignSubjectToStudents = async (subjectId, subjectName) => {
+  // Load linked students
+  const snap = await getDocs(collection(db,'users'));
+  let linked = [];
+  snap.forEach(d => {
+    const dat = d.data();
+    if (dat.role === 'student' && dat.teacherId === curUser.uid) linked.push({id:d.id,...dat});
+  });
+
+  // Load the subject to get its sections
+  const subSnap = await getDoc(doc(db,'subjects',subjectId));
+  const sub = subSnap.exists() ? {id:subjectId,...subSnap.data()} : null;
+  if (!sub || !sub.sections?.length) {
+    alert('This subject has no sections yet. Edit the subject and add sections first.');
+    return;
+  }
+
+  let html = '';
+  html += `<h3 style="margin-bottom:.25rem">Assign: ${esc(subjectName)}</h3>`;
+  html += `<p style="font-size:13px;color:var(--text2);margin-bottom:1.25rem">${sub.sections.length} section${sub.sections.length!==1?'s':''} — tick which students should practice this subject</p>`;
+
+  if (!linked.length) {
+    html += '<div style="padding:1rem;background:var(--bg2);border-radius:var(--r);font-size:13px;color:var(--text2)">No linked students yet. Go to the 🔗 Link students tab to add students first.</div>';
+  } else {
+    // For each student, show checkboxes per section
+    html += '<div style="display:flex;flex-direction:column;gap:12px">';
+    for (const stu of linked) {
+      const stuSnap = await getDoc(doc(db,'users',stu.id));
+      const stuData = stuSnap.data() || {};
+      const assigned = stuData.assignedSections || [];
+      const stuSectionsOfThisSub = assigned.filter(a => a.subjectId === subjectId).map(a => a.sectionIndex);
+      const allAssigned = sub.sections.every((_,i) => stuSectionsOfThisSub.includes(i));
+      const done = Object.keys(stuData.progress||{}).length;
+
+      html += `<div style="background:var(--bg2);border:.5px solid var(--border);border-radius:var(--r);padding:12px 14px">`;
+      html += `<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:8px;flex-wrap:wrap">`;
+      html += `<div><strong style="font-size:13px">${esc(stu.name||'—')}</strong> <span class="badge badge-info" style="font-size:10px">${esc(stu.grade||'')}</span><br><span style="font-size:11px;color:var(--text2)">${esc(stu.email)} · ${done} sections done</span></div>`;
+      html += `<label style="display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;color:var(--text2)"><input type="checkbox" ${allAssigned?'checked':''} onchange="toggleAllSectionsForStudent('${stu.id}','${subjectId}',${sub.sections.length},this.checked)" /> Assign all</label>`;
+      html += `</div>`;
+      html += `<div style="display:flex;flex-direction:column;gap:4px">`;
+      sub.sections.forEach((sec, idx) => {
+        const isAssigned = stuSectionsOfThisSub.includes(idx);
+        html += `<label style="display:flex;align-items:center;gap:8px;padding:6px 10px;background:var(--bg);border:.5px solid var(--border);border-radius:6px;cursor:pointer;font-size:13px">
+          <input type="checkbox" class="sub-assign-cb" data-student="${stu.id}" data-subject="${subjectId}" data-section="${idx}" data-total="${sub.sections.length}" ${isAssigned?'checked':''} onchange="saveSubjectAssignment('${stu.id}','${subjectId}',${sub.sections.length})" style="width:14px;height:14px;accent-color:var(--ok)" />
+          ${esc(sec.name || 'Section '+(idx+1))}
+        </label>`;
+      });
+      html += `</div></div>`;
+    }
+    html += '</div>';
+  }
+
+  html += `<div class="modal-actions" style="margin-top:1.25rem"><button class="btn btn-pri" style="width:auto" onclick="closeModal('modal-assign');loadSubjects()">Done</button></div>`;
+  document.getElementById('modal-assign-content').innerHTML = html;
+  document.getElementById('modal-assign').classList.add('open');
+};
+
+window.saveSubjectAssignment = async (studentId, subjectId, totalSections) => {
+  // Collect all checked boxes for this student across all subjects
+  const stuSnap = await getDoc(doc(db,'users',studentId));
+  const existing = stuSnap.data()?.assignedSections || [];
+  // Remove all existing assignments for THIS subject
+  const others = existing.filter(a => a.subjectId !== subjectId);
+  // Add newly checked ones for this subject
+  const newOnes = [];
+  document.querySelectorAll(`.sub-assign-cb[data-student="${studentId}"][data-subject="${subjectId}"]:checked`).forEach(cb => {
+    newOnes.push({subjectId, sectionIndex: parseInt(cb.dataset.section)});
+  });
+  const merged = [...others, ...newOnes];
+  try {
+    await updateDoc(doc(db,'users',studentId), {assignedSections: merged});
+  } catch(e) { console.warn('Save assignment error:', e.message); }
+};
+
+window.toggleAllSectionsForStudent = async (studentId, subjectId, totalSections, checked) => {
+  // Toggle all checkboxes for this student+subject
+  document.querySelectorAll(`.sub-assign-cb[data-student="${studentId}"][data-subject="${subjectId}"]`).forEach(cb => {
+    cb.checked = checked;
+  });
+  await saveSubjectAssignment(studentId, subjectId, totalSections);
+};
+
+window.editStudentSections=async(studentId,studentName)=>{const snap=await getDocs(query(collection(db,'subjects'),orderBy('createdAt','desc')));let teacherSubjects=[];snap.forEach(d=>{const dat=d.data();if(dat.createdBy===curUser.uid)teacherSubjects.push({id:d.id,...dat});});const stuSnap=await getDoc(doc(db,'users',studentId));const stuData=stuSnap.data();const assigned=stuData?.assignedSections||[];let html='<div style="margin-bottom:1rem">Assign practice sections for <strong>'+esc(studentName)+'</strong>:</div>';if(!teacherSubjects.length){html+='<p style="color:var(--text2);font-size:13px">No subjects created yet. Create a subject first.</p>';}else{teacherSubjects.forEach(sub=>{html+=`<div style="margin-bottom:1rem"><div style="font-weight:600;font-size:13px;margin-bottom:6px">${esc(sub.name)}</div>`;(sub.sections||[]).forEach((sec,idx)=>{const isAssigned=assigned.some(a=>a.subjectId===sub.id&&a.sectionIndex===idx);html+=`<label style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:.5px solid var(--border);cursor:pointer"><input type="checkbox" class="assign-sec-cb" data-subject="${sub.id}" data-section="${idx}" ${isAssigned?'checked':''} onchange="toggleStudentSection('${studentId}')" /> <span style="font-size:13px">${esc(sec.name||'Section '+(idx+1))}</span></label>`;});html+='</div>';});}document.getElementById('modal-assign-content').innerHTML=`<h3>Assign sections</h3>${html}<div class="modal-actions"><button class="btn btn-sec" onclick="closeModal('modal-assign')">Done</button></div>`;document.getElementById('modal-assign').classList.add('open');};
+window.toggleStudentSection=async(studentId)=>{const cbs=document.querySelectorAll('.assign-sec-cb:checked');const assigned=[];cbs.forEach(cb=>{assigned.push({subjectId:cb.dataset.subject,sectionIndex:parseInt(cb.dataset.section)});});try{await updateDoc(doc(db,'users',studentId),{assignedSections:assigned});}catch(e){console.warn('Error saving section assignment:',e);}};
+
+/* ══════════════════════════════════════════
+   STUDENT HOME
+══════════════════════════════════════════ */
+/* ══════════════════════════════════════════
+   STUDENT ↔ TEACHER LINKING (student side)
+══════════════════════════════════════════ */
+window.studentLinkToTeacher = async () => {
+  const code = (document.getElementById('student-link-code')?.value||'').trim().toUpperCase();
+  const msgEl = document.getElementById('student-link-msg');
+  if (!code) {
+    msgEl.className='alert err'; msgEl.textContent='Please enter your teacher code.'; msgEl.style.display='block'; return;
+  }
+  msgEl.style.display='none';
+  try {
+    const snap = await getDoc(doc(db,'config','teacherCodes'));
+    if (!snap.exists() || !snap.data()[code]) {
+      msgEl.className='alert err'; msgEl.textContent='Teacher code not found. Please check and try again.'; msgEl.style.display='block'; return;
+    }
+    const teacherId = snap.data()[code].teacherId;
+    const teacherName = snap.data()[code].teacherName || 'your teacher';
+    await updateDoc(doc(db,'users',curUser.uid), { teacherId });
+    userDoc.teacherId = teacherId;
+    msgEl.className='alert ok'; msgEl.textContent='✓ Linked to ' + teacherName + '! Your sections will update now.'; msgEl.style.display='block';
+    document.getElementById('student-link-code').value='';
+    setTimeout(async () => { await buildStudentHome(); }, 1500);
+  } catch(e) {
+    msgEl.className='alert err'; msgEl.textContent='Error: ' + e.message; msgEl.style.display='block';
+  }
+};
+
+window.studentUnlinkTeacher = async () => {
+  if (!confirm('Unlink from your teacher? You will no longer see their assigned sections.')) return;
+  try {
+    await updateDoc(doc(db,'users',curUser.uid), { teacherId: null });
+    userDoc.teacherId = null;
+    await buildStudentHome();
+  } catch(e) { alert('Error: ' + e.message); }
+};
+
+function updateTeacherBanner() {
+  const banner = document.getElementById('teacher-link-banner');
+  const statusEl = document.getElementById('teacher-link-status');
+  const detailEl = document.getElementById('teacher-link-detail');
+  const linkForm = document.getElementById('teacher-link-form');
+  const unlinkForm = document.getElementById('teacher-unlink-form');
+  if (!banner) return;
+  banner.style.display = 'block';
+  if (userDoc?.teacherId) {
+    banner.style.background = 'var(--ok-bg)';
+    banner.style.borderColor = 'rgba(46,125,50,.3)';
+    statusEl.style.color = 'var(--ok)';
+    statusEl.textContent = '✓ Linked to teacher';
+    detailEl.textContent = 'Your teacher can assign you sections and track your progress.';
+    linkForm.style.display = 'none';
+    unlinkForm.style.display = 'block';
+  } else {
+    banner.style.background = 'var(--info-bg)';
+    banner.style.borderColor = 'var(--info)';
+    statusEl.style.color = 'var(--info)';
+    statusEl.textContent = '🔗 Not linked to a teacher';
+    detailEl.textContent = 'Enter your teacher code to get assigned practice sections.';
+    linkForm.style.display = 'flex';
+    unlinkForm.style.display = 'none';
+  }
+}
+
+async function buildStudentHome() {
+  const grade = userDoc?.grade||'Secondary 1';
+  curSections=[];
+  try {
+    // Load subjects from teacher's students (filter by createdBy = teacher's uid or admin's)
+    const snap = await getDocs(query(collection(db,'subjects'),orderBy('createdAt','desc')));
+    snap.forEach(d => {
+      const sub = {id:d.id,...d.data()};
+      if(!sub.sections?.length) return;
+      if(!sub.grades?.includes(grade)) return;
+      // Check if this subject is from student's own teacher
+      const isOwnTeacher = !userDoc?.teacherId || sub.createdBy === userDoc.teacherId;
+      // Also show if manually assigned
+      const isManuallyAssigned = userDoc?.assignedSections?.some(as => as.subjectId === sub.id);
+      if(!isOwnTeacher && !isManuallyAssigned) return;
+      sub.sections.forEach((sec,i) => {
+        // Skip if section has specific student assignment and this student is not in it
+        if(sec.assignedStudents?.length && !sec.assignedStudents.includes(curUser.uid)) return;
+        // Also skip if student has manual assignments and this section is not among them
+        if(userDoc?.assignedSections?.length && !sec.assignedStudents?.includes(curUser.uid) && !userDoc.assignedSections.some(as => as.subjectId === sub.id && as.sectionIndex === i)) return;
+        const topicsLabel = sec.name || (sec.topics||[]).map(k=>TOPICS.find(t=>t.key===k)?.label||k).join(' + ');
+        curSections.push({
+          subjectId: sub.id,
+          subjectName: sub.name,
+          subjectKey: sub.subjectKey || 'mathematics',
+          provider: sub.provider || 'nvidia',
+          topics: sec.topics || [],
+          topic: sec.name || (sec.topics||[]).map(k=>{ const allT=Object.values(SUBJECTS).flatMap(s=>s.topics); return allT.find(t=>t.key===k)?.label||k; }).join(' + '),
+          name: topicsLabel,
+          qt: sec.questionTypes || ['mcq','short','fill'],
+          numQ: sec.numQuestions || 30
+        });
+      });
+    });
+  } catch(e) { console.warn('Could not load teacher subjects:', e.message); }
+
+  // Fallback: if no teacher sections, use default topic structure
+  if(!curSections.length){
+    const topics = ALL_TOPICS[grade]||ALL_TOPICS['Secondary 1'];
+    topics.forEach(t=>t.sections.forEach(s=>curSections.push({topic:t.name,name:s,qt:['mcq','short','fill'],numQ:30})));
+    if(!topics.find(t=>t.name==='Mixed Review')){
+      ['Mixed review 1','Mixed review 2','Final challenge'].forEach(s=>curSections.push({topic:'Mixed Review',name:s,qt:['mcq','short','fill'],numQ:30}));
+    }
+  }
+
+  const done=Object.keys(progress).length,total=curSections.length,pct=total?Math.round(done/total*100):0;
+  document.getElementById('pfill').style.width=pct+'%';
+  document.getElementById('ptxt').textContent=done+' of '+total+' sections completed';
+  document.getElementById('nav-stat').textContent=done+'/'+total+' done';
+  document.getElementById('hero-grade').textContent=(userDoc?.teacherId?'My Teacher\'s':'All')+' Sections — '+grade;
+  updateTeacherBanner();
+  const grouped={};
+  curSections.forEach((s,i)=>{if(!grouped[s.topic])grouped[s.topic]=[];grouped[s.topic].push({...s,idx:i});});
+  let html='';
+  Object.entries(grouped).forEach(([topic,secs])=>{
+    html+='<div class="topic-blk"><div class="topic-hd">'+topic+'</div><div class="sgrid">';
+    secs.forEach(s=>{
+      const isDone=!!progress[s.idx],isLocked=s.idx>0&&!progress[s.idx-1]&&!isDone;
+      const cls='scard'+(isDone?' done':'')+(isLocked?' locked':'');
+      const click=isLocked?'':'onclick="startSection('+s.idx+')"';
+      const extra=isDone?'<div class="sscore">&#10003; '+progress[s.idx].score+'/'+(s.numQ||30)+'</div>':isLocked?'<div class="slocked">Complete previous section</div>':'';
+      html+='<div class="'+cls+'" '+click+'><div class="snum">'+(s.subjectName?s.subjectName+' — ':'')+'Section '+(s.idx+1)+'</div><div class="sname">'+s.name+'</div>'+extra+'</div>';
+    });
+    html+='</div></div>';
+  });
+  document.getElementById('home-sections').innerHTML=html;
+}
+
+/* ══════════════════════════════════════════
+   AI CALL — sends idToken, server fetches key
+══════════════════════════════════════════ */
+async function callAI(prompt, maxTokens) {
+  const res = await fetch('/api/ai', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ prompt, maxTokens: maxTokens || 9000 })
+  });
+  const data = await res.json();
+  if (!res.ok || data.error) throw new Error(data.error || 'Server error ' + res.status);
+  return data.text;
+}
+
+/* ══════════════════════════════════════════
+   QUIZ
+══════════════════════════════════════════ */
+window.startSection = async idx => {
+  curSec=idx; questions=[]; userAns={}; aiScores={};
+  const sec=curSections[idx];
+  const numQ = sec.numQ || 30;
+  document.getElementById('qtitle').textContent=sec.name;
+  document.getElementById('abadge').textContent='0/'+numQ;
+  document.getElementById('qfooter').style.display='none';
+  document.getElementById('marking-bar').classList.remove('visible');
+  document.getElementById('quiz-body').innerHTML='<div class="spinner-wrap"><div class="spinner"></div>Generating '+numQ+' questions on <strong>'+esc(sec.name)+'</strong>…<br><span style="font-size:12px;margin-top:8px;display:block;color:var(--text3)">This may take 15–25 seconds</span></div>';
+  showScreen('s-quiz');
+  await fetchQ(sec,idx);
+};
+
+async function fetchQ(sec,idx) {
+  const grade=userDoc?.grade||'Secondary 1';
+  const numQ = sec.numQ || 30;
+  const qt = sec.qt || ['mcq','short','fill'];
+  const provider = sec.provider || activeProvider;
+
+  // Build question type mix from qt config
+  const mcqCount = qt.includes('mcq') ? Math.round(numQ * 0.6) : 0;
+  const shortCount = qt.includes('short') ? Math.round(numQ * 0.25) : 0;
+  const fillCount = qt.includes('fill') ? Math.round(numQ * 0.1) : 0;
+  const workCount = qt.includes('work') ? (numQ - mcqCount - shortCount - fillCount) : 0;
+  const mixParts = [];
+  if(mcqCount) mixParts.push(mcqCount+' MCQ (4 options A/B/C/D)');
+  if(shortCount) mixParts.push(shortCount+' short-answer');
+  if(fillCount) mixParts.push(fillCount+' fill-in-the-blank');
+  if(workCount) mixParts.push(workCount+' show-working');
+  const mixStr = mixParts.join(', ');
+
+  // Build topics string (supporting multiple topics per section)
+  const topicKeys = sec.topics || [];
+  const topicInfos = topicKeys.map(k => TOPICS.find(t => t.key === k)).filter(Boolean);
+  const topicLabel = topicInfos.map(t => t.label).join(' + ') || sec.name;
+  const topicDesc = topicInfos.length ? topicInfos.map(t => t.desc).join('; ') : '';
+
+  // Determine subject context for the prompt
+  const subjectKey = sec.subjectKey || 'mathematics';
+  const subjectInfo = SUBJECTS[subjectKey] || SUBJECTS.mathematics;
+  const teacherRole = subjectInfo.teacher;
+  const syllabusLabel = subjectInfo.syllabus + ' ' + grade;
+
+  const prompt=`You are a Singapore ${syllabusLabel} ${teacherRole}. Generate exactly ${numQ} questions covering: "${topicLabel}"${topicDesc ? ' — ' + topicDesc : ''}. Follow the ${syllabusLabel} syllabus strictly.
+
+Mix: ${mixStr}.
+Difficulty: ${Math.round(numQ*0.35)} easy, ${Math.round(numQ*0.5)} medium, ${Math.round(numQ*0.15)} hard.
+Return ONLY a raw JSON array. No markdown, no fences.
+Each object: {"type":"mcq"|"short"|"fill"|"work","q":"...","opts":["A...","B...","C...","D..."],"ans":"...","exp":"...","rubric":["...","..."]}
+opts only for mcq. ans: mcq→letter, short/fill→exact string, work→full model solution.
+rubric only for work: 2-3 key steps. Plain English only.`;
+  try {
+    const raw=await callAI(prompt,9000,provider);
+    const s=raw.indexOf('['),e=raw.lastIndexOf(']');
+    if(s<0||e<0) throw new Error('No JSON array in response');
+    questions=JSON.parse(raw.slice(s,e+1)).slice(0,numQ);
+    if(questions.length<5) throw new Error('Too few questions returned');
+    renderQuiz();
+  } catch(err) {
+    const isAuth=/401|403|invalid.api|No API key/i.test(err.message);
+    document.getElementById('quiz-body').innerHTML=
+      '<div class="errbox"><p>Could not load questions.</p><div class="errcode">'+esc(err.message)+'</div>'+
+      '<p style="font-size:13px">'+(isAuth?'No API key is configured. Ask your teacher or admin to set one up.':'Please try again.')+'</p>'+
+      '<div style="display:flex;gap:8px;justify-content:center"><button class="btn btn-pri" onclick="startSection('+idx+')">Try again</button><button class="btn btn-sec" onclick="goHome()">Back</button></div></div>';
+  }
+}
+
+function renderQuiz() {
+  const TL={mcq:'Multiple choice',short:'Short answer',fill:'Fill in the blank',work:'Show working'};
+  const PC2={mcq:'pill-mcq',short:'pill-short',fill:'pill-fill',work:'pill-work'};
+  let html='';
+  questions.forEach((q,i)=>{
+    html+='<div class="qblock" id="qb-'+i+'"><div class="qlabel">Q'+(i+1)+' of '+questions.length+'&nbsp;&nbsp;<span class="qtype-pill '+(PC2[q.type]||'pill-mcq')+'">'+(TL[q.type]||q.type)+'</span></div>';
+    html+='<div class="qtext">'+esc(q.q)+'</div>';
+    if(q.type==='mcq'){
+      html+='<div class="opts">';
+      (q.opts||[]).forEach((opt,oi)=>{const l=['A','B','C','D'][oi];html+='<button class="opt" id="opt-'+i+'-'+l+'" onclick="pickMcq('+i+',\''+l+'\')">'+esc(opt)+'</button>';});
+      html+='</div>';
+    } else if(q.type==='short'){
+      html+='<input class="txt-inp" id="inp-'+i+'" type="text" placeholder="Type your answer…" oninput="pickText('+i+',this.value)" />';
+    } else if(q.type==='fill'){
+      html+='<input class="txt-inp" id="inp-'+i+'" type="text" placeholder="Fill in the blank…" oninput="pickText('+i+',this.value)" />';
+    } else {
+      html+='<textarea class="work-inp" id="inp-'+i+'" rows="6" oninput="pickText('+i+',this.value)" placeholder="Show your full working.\nStep 1: Write the formula\nStep 2: Substitute values\nStep 3: Calculate and state the answer with units"></textarea>';
+      html+='<div class="work-hint">Write each step on a new line. Formula first, then substitute, then calculate.</div>';
+    }
+    html+='</div>';
+  });
+  document.getElementById('quiz-body').innerHTML=html;
+  document.getElementById('qfooter').style.display='flex';
+  updateFooter();
+}
+
+window.pickMcq=(qi,l)=>{const p=userAns[qi];if(p){const e=document.getElementById('opt-'+qi+'-'+p);if(e)e.classList.remove('selected');}userAns[qi]=l;document.getElementById('opt-'+qi+'-'+l).classList.add('selected');document.getElementById('qb-'+qi).classList.add('answered');updateFooter();};
+window.pickText=(qi,val)=>{if(val.trim()){userAns[qi]=val.trim();document.getElementById('qb-'+qi).classList.add('answered');}else{delete userAns[qi];document.getElementById('qb-'+qi).classList.remove('answered');}updateFooter();};
+function updateFooter(){const a=Object.keys(userAns).length,t=questions.length;document.getElementById('abadge').textContent=a+'/'+t+' answered';document.getElementById('fnote').textContent=a<t?(t-a)+' remaining':'All answered — ready to submit!';document.getElementById('sub-btn').disabled=a<t;}
+
+window.submitQuiz=async()=>{
+  document.getElementById('sub-btn').disabled=true;
+  document.querySelectorAll('.opt,.txt-inp,.work-inp').forEach(e=>e.disabled=true);
+  const workQs=questions.map((q,i)=>({q,i})).filter(({q})=>q.type==='work');
+  let done=0;
+  if(workQs.length){
+    const bar=document.getElementById('marking-bar');bar.classList.add('visible');
+    document.getElementById('marking-msg').textContent='AI marking your working… (0/'+workQs.length+')';
+    await Promise.all(workQs.map(async({q,i})=>{
+      const sw=userAns[i]||'(no answer)';
+      const p=`Singapore Sec 1 maths teacher marking.\nQ: ${q.q}\nModel: ${q.ans}\nRubric: ${(q.rubric||[]).join('; ')}\nStudent:\n"""\n${sw}\n"""\nReturn ONLY raw JSON: {"score":0,"verdict":"incorrect","feedback":"..."}\nScore 2=full,1=partial,0=wrong.`;
+      try{const raw=await callAI(p,400);const s=raw.indexOf('{'),e=raw.lastIndexOf('}');aiScores[i]=JSON.parse(raw.slice(s,e+1));}
+      catch(e){aiScores[i]={score:0,verdict:'incorrect',feedback:'Could not mark automatically.'};}
+      done++;document.getElementById('marking-msg').textContent='AI marking… ('+done+'/'+workQs.length+')';
+    }));
+    document.getElementById('marking-bar').classList.remove('visible');
+  }
+  let score=0;
+  questions.forEach((q,i)=>{
+    if(q.type==='mcq'){if(userAns[i]===q.ans)score++;}
+    else if(q.type==='short'||q.type==='fill'){if((userAns[i]||'').toLowerCase().replace(/\s+/g,'')===(q.ans||'').toLowerCase().replace(/\s+/g,''))score++;}
+    else if(q.type==='work'){const ai=aiScores[i];if(ai)score+=ai.score>=2?1:ai.score===1?0.5:0;}
+  });
+  const final=Math.round(score);
+  progress[curSec]={score:final,numQ:questions.length,date:new Date().toISOString()};
+  try{await updateDoc(doc(db,'users',curUser.uid),{progress,lastActive:serverTimestamp()});}catch(e){console.warn('Save failed',e);}
+  showResults(final);
+};
+
+/* ══════════════════════════════════════════
+   RESULTS
+══════════════════════════════════════════ */
+function showResults(score){
+  const sec=curSections[curSec];
+  const numQ = sec.numQ || questions.length || 30;
+  const pct=Math.round(score/numQ*100);
+  document.getElementById('rseclbl').textContent='Section '+(curSec+1)+' — '+sec.name;
+  document.getElementById('rscore').textContent=score+' / '+numQ;
+  document.getElementById('rspct').textContent=pct+'% correct';
+  document.getElementById('rsmsg').textContent=pct>=90?'Outstanding! Excellent mastery.':pct>=75?'Well done! Review what you missed.':pct>=60?'Good effort. Study the explanations carefully.':'Keep practising. Work through each explanation.';
+  const TL={mcq:'MCQ',short:'Short answer',fill:'Fill in the blank',work:'Show working'};
+  const PC2={mcq:'pill-mcq',short:'pill-short',fill:'pill-fill',work:'pill-work'};
+  let html='';
+  questions.forEach((q,i)=>{
+    const ua=userAns[i]||'';
+    let ok=false,part=false;
+    if(q.type==='mcq')ok=ua===q.ans;
+    else if(q.type==='short'||q.type==='fill')ok=ua.toLowerCase().replace(/\s+/g,'')===(q.ans||'').toLowerCase().replace(/\s+/g,'');
+    else if(q.type==='work'){const ai=aiScores[i];if(ai){ok=ai.score>=2;part=ai.score===1;}}
+    const bc=ok?'ok':part?'part':'no',bi=ok?'&#10003;':part?'~':'&#10007;';
+    html+='<div class="ritem"><div class="rrow"><div class="rbadge '+bc+'">'+bi+'</div><div class="rcontent">';
+    html+='<div class="rtype"><span class="qtype-pill '+(PC2[q.type]||'pill-mcq')+'">'+(TL[q.type]||q.type)+'</span></div>';
+    html+='<div class="rq">'+esc(q.q)+'</div><div class="rdetail">';
+    if(q.type==='mcq'){
+      const co=(q.opts||[])[['A','B','C','D'].indexOf(q.ans)]||q.ans,uo=(q.opts||[])[['A','B','C','D'].indexOf(ua)]||ua;
+      if(!ok){html+='<div class="rline"><span class="lbl">Your answer: </span><span class="val bad">'+esc(uo)+'</span></div><div class="rline"><span class="lbl">Correct: </span><span class="val good">'+esc(co)+'</span></div>';}
+      else html+='<div class="rline"><span class="val good">'+esc(co)+'</span></div>';
+    } else if(q.type==='short'||q.type==='fill'){
+      html+='<div class="rline"><span class="lbl">Your answer: </span><span class="val '+(ok?'good':'bad')+'">'+esc(ua||'(none)')+'</span></div>';
+      if(!ok)html+='<div class="rline"><span class="lbl">Correct: </span><span class="val good">'+esc(q.ans)+'</span></div>';
+    } else {
+      html+='<div class="rline"><span class="lbl">Your working:</span></div><div class="rwork">'+esc(ua||'(none)')+'</div>';
+      html+='<div class="rline" style="margin-top:8px"><span class="lbl">Model answer:</span></div><div class="rwork" style="border-left:2px solid var(--ok)">'+esc(q.ans)+'</div>';
+      const ai=aiScores[i];if(ai){const fc=ai.verdict==='full'?'pass':ai.verdict==='partial'?'partial':'fail';html+='<div class="ai-fb '+fc+'"><strong>AI marking:</strong> '+esc(ai.feedback)+'</div>';}
+    }
+    html+='<div class="rexp">'+esc(q.exp)+'</div></div></div></div></div>';
+  });
+  document.getElementById('rlist').innerHTML=html;
+  showScreen('s-results');
+}
+
+window.retrySection=()=>{delete progress[curSec];updateDoc(doc(db,'users',curUser.uid),{progress}).catch(()=>{});startSection(curSec);};
+window.goHome=async()=>{if(curRole==='student'){await buildStudentHome();showScreen('s-home');}else{showScreen('s-crm');loadCRM();}};
+window.goCRM=()=>{showScreen('s-crm');loadCRM();};
+
+/* helpers */
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+function showAlert(id,type,msg){const el=document.getElementById(id);if(!el)return;el.className='alert '+type;el.textContent=msg;el.style.display='block';setTimeout(()=>el.style.display='none',5000);}
+function stat(n,l){return`<div class="stat"><div class="stat-n">${n}</div><div class="stat-l">${l}</div></div>`;}
+function v(id){return(document.getElementById(id)?.value||'').trim();}
+function dis(id){const el=document.getElementById(id);if(el)el.disabled=true;}
+function ena(id){const el=document.getElementById(id);if(el)el.disabled=false;}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+</script>
+
+<!-- NAV -->
+<nav><div class="nav-in">
+  <div class="nav-logo" onclick="goHome()">MathSG <span>Sec 1–2</span></div>
+  <div class="nav-stat" id="nav-stat" style="font-size:12px;color:var(--text2)"></div>
+  <span class="nav-user" id="nav-user"></span>
+  <button class="nav-btn" id="nav-home-btn" onclick="goHome()" style="display:none">🏠 Home</button>
+  <button class="nav-btn active" id="nav-crm" onclick="goCRM()" style="display:none">⚙ Admin CRM</button>
+  <button class="nav-btn danger" id="nav-logout" onclick="doLogout()" style="display:none">Sign out</button>
+</div></nav>
+
+<div class="wrap">
+
+  <!-- ── AUTH ── -->
+  <div id="s-auth" class="screen active">
+    <div class="center-wrap"><div class="card">
+      <div class="card-head">
+        <div class="logo">📐</div>
+        <h2>MathSG</h2>
+        <p>Secondary Mathematics — Singapore MOE</p>
+      </div>
+      <div class="tabs">
+        <button class="tab-btn active" id="tab-login" onclick="switchTab('login')">Sign in</button>
+        <button class="tab-btn" id="tab-register" onclick="switchTab('register')">Create account</button>
+      </div>
+      <div class="card-body">
+        <div class="alert err" id="auth-alert"></div>
+
+        <!-- LOGIN -->
+        <div id="auth-login">
+          <div class="field"><label>Email</label><input type="email" id="login-email" placeholder="you@email.com" onkeydown="if(event.key==='Enter')doLogin()" /></div>
+          <div class="field"><label>Password</label><input type="password" id="login-pass" placeholder="Your password" onkeydown="if(event.key==='Enter')doLogin()" /></div>
+          <button class="btn btn-pri btn-full" id="btn-login" onclick="doLogin()">Sign in</button>
+        </div>
+
+        <!-- REGISTER -->
+        <div id="auth-register" style="display:none">
+          <div class="field"><label>Full name</label><input type="text" id="reg-name" placeholder="e.g. Ahmad Faris" /></div>
+          <div class="field"><label>Email</label><input type="email" id="reg-email" placeholder="you@email.com" /></div>
+          <div class="field"><label>I am a…</label>
+            <select id="reg-role" onchange="toggleTeacherCode()">
+              <option value="student">Student</option>
+              <option value="teacher">Teacher</option>
+            </select>
+          </div>
+          <div class="field"><label>Grade / Level</label>
+            <select id="reg-grade">
+              <option value="">Select grade…</option>
+              <option>Secondary 1</option>
+              <option>Secondary 2</option>
+              <option>Secondary 3</option>
+              <option>Secondary 4</option>
+              <option>Secondary 5</option>
+            </select>
+          </div>
+          <div class="field" id="teacher-code-field" style="display:none">
+            <div style="background:var(--info-bg);border:.5px solid var(--info);border-radius:var(--r);padding:10px 13px;font-size:12px;color:var(--info)">
+              A unique teacher code will be auto-generated for you after registration. Share it with your students so they can link to your account.
+            </div>
+          </div>
+          <div class="field" id="student-teacher-code-field" style="display:none">
+            <label>Teacher code</label>
+            <input type="text" id="reg-student-teacher-code" placeholder="Enter the code from your teacher" />
+            <div style="font-size:11px;color:var(--text3);margin-top:4px">Ask your teacher for their unique code to link your account.</div>
+          </div>
+          <div class="field"><label>Password</label><input type="password" id="reg-pass" placeholder="At least 6 characters" /></div>
+          <div class="field"><label>Confirm password</label><input type="password" id="reg-pass2" placeholder="Repeat password" onkeydown="if(event.key==='Enter')doRegister()" /></div>
+          <button class="btn btn-pri btn-full" id="btn-register" onclick="doRegister()">Create account</button>
+        </div>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- ── CRM / DASHBOARD ── -->
+  <div id="s-crm" class="screen">
+    <div class="page-head">
+      <h1 id="crm-title">Dashboard</h1>
+      <p id="crm-subtitle">Manage students, subjects, and API keys</p>
+    </div>
+    <div class="tab-row" id="crm-tabs">
+      <button id="crm-tab-students" class="active" onclick="showCRMTab('students')">👥 Students</button>
+      <button id="crm-tab-linking" onclick="showCRMTab('linking')">🔗 Link students</button>
+      <button id="crm-tab-subjects" onclick="showCRMTab('subjects')">📚 Subjects</button>
+      <button id="crm-tab-apikeys" onclick="showCRMTab('apikeys')">🔑 API Keys</button>
+      <button id="crm-tab-settings" onclick="showCRMTab('settings');loadSettings()">⚙ Teachers</button>
+    </div>
+    <div id="crm-panel-students" class="spinner-wrap"><div class="spinner"></div></div>
+    <div id="crm-panel-linking" style="display:none"></div>
+    <div id="crm-panel-subjects" style="display:none"></div>
+    <div id="crm-panel-apikeys" style="display:none"></div>
+    <div id="crm-panel-settings" style="display:none"></div>
+  </div>
+
+  <!-- ── STUDENT HOME ── -->
+  <div id="s-home" class="screen">
+    <div class="hero">
+      <h1 id="hero-grade">Secondary 1 Mathematics</h1>
+      <p>Singapore MOE syllabus — complete each section to unlock the next</p>
+      <div class="ptrack"><div class="pfill" id="pfill" style="width:0%"></div></div>
+      <div class="ptxt" id="ptxt">0 sections completed</div>
+    </div>
+
+    <!-- Teacher link banner -->
+    <div id="teacher-link-banner" style="display:none;background:var(--info-bg);border:.5px solid var(--info);border-radius:var(--r);padding:14px 16px;margin-bottom:1.5rem">
+      <div style="display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap">
+        <div style="flex:1;min-width:180px">
+          <div id="teacher-link-status" style="font-size:13px;font-weight:600;color:var(--info)">🔗 Not linked to a teacher</div>
+          <div id="teacher-link-detail" style="font-size:12px;color:var(--text2);margin-top:3px">Enter your teacher code to link your account and get assigned practice sections.</div>
+        </div>
+        <div id="teacher-link-form" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <input id="student-link-code" type="text" placeholder="Enter teacher code…" style="border:.5px solid var(--border2);border-radius:var(--r);padding:7px 11px;font-size:13px;color:var(--text);background:var(--bg);width:180px;text-transform:uppercase" onkeydown="if(event.key==='Enter')studentLinkToTeacher()" />
+          <button class="btn btn-pri" style="width:auto;padding:7px 14px;font-size:13px" onclick="studentLinkToTeacher()">Link →</button>
+        </div>
+        <div id="teacher-unlink-form" style="display:none">
+          <button class="btn btn-sec btn-sm" onclick="studentUnlinkTeacher()" style="color:var(--err);border-color:rgba(185,28,28,.3)">Unlink from teacher</button>
+        </div>
+      </div>
+      <div id="student-link-msg" class="alert" style="display:none;margin-top:8px"></div>
+    </div>
+
+    <div id="home-sections"></div>
+  </div>
+
+  <!-- ── QUIZ ── -->
+  <div id="s-quiz" class="screen">
+    <div class="qbar">
+      <button class="back-btn" onclick="goHome()">&#8592; Sections</button>
+      <span class="qtitle" id="qtitle"></span>
+      <span class="abadge" id="abadge">0/30</span>
+    </div>
+    <div class="marking-bar" id="marking-bar"><div class="mini-spin"></div><span id="marking-msg">AI is checking your working…</span></div>
+    <div id="quiz-body"></div>
+    <div class="qfooter" id="qfooter" style="display:none">
+      <span class="fnote" id="fnote"></span>
+      <button class="btn btn-pri" id="sub-btn" style="width:auto" onclick="submitQuiz()" disabled>Submit &amp; mark</button>
+    </div>
+  </div>
+
+  <!-- ── RESULTS ── -->
+  <div id="s-results" class="screen">
+    <div class="rhero">
+      <div class="rseclbl" id="rseclbl"></div>
+      <div class="rscorenum" id="rscore"></div>
+      <div class="rscpct" id="rspct"></div>
+      <div class="rscmsg" id="rsmsg"></div>
+    </div>
+    <div id="rlist"></div>
+    <div class="ract-row">
+      <button class="btn btn-pri" style="width:auto" onclick="goHome()">Back to sections</button>
+      <button class="btn btn-sec" onclick="retrySection()">Retry section</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- DELETE STUDENT MODAL -->
+<div class="modal-bg" id="modal-del">
+  <div class="modal">
+    <h3>Remove student</h3>
+    <p style="font-size:14px;color:var(--text2)">Are you sure you want to remove <strong id="del-name"></strong>? This will permanently delete their account and all progress.</p>
+    <input type="hidden" id="del-uid" />
+    <div class="modal-actions">
+      <button class="btn btn-sec" onclick="closeModal('modal-del')">Cancel</button>
+      <button class="btn btn-err" onclick="doDeleteStudent()">Yes, remove</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD SUBJECT MODAL -->
+<div class="modal-bg" id="modal-subject">
+  <div class="modal">
+    <h3 id="modal-subject-title">Add subject</h3>
+    <input type="hidden" id="subj-id" />
+    <input type="hidden" id="subj-provider" value="nvidia" />
+
+    <div class="field">
+      <label>Subject</label>
+      <select id="subj-subject-key" onchange="onSubjectKeyChange()" style="width:100%;border:.5px solid var(--border2);border-radius:var(--r);padding:10px 13px;font-size:14px;color:var(--text);background:var(--bg);font-family:inherit;margin-bottom:0">
+        <option value="">Select a subject…</option>
+      </select>
+    </div>
+    <div class="field"><label>Custom name <span style="font-weight:400;color:var(--text3)">(optional)</span></label><input type="text" id="subj-name" placeholder="Leave blank to use subject default" /></div>
+    <div class="field"><label>Description</label><input type="text" id="subj-desc" placeholder="Brief description (optional)" /></div>
+    <div class="field"><label>Available for grades</label><div id="subj-grades" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px;margin-top:6px"></div></div>
+    <div class="field">
+      <label>Sections <span style="font-weight:400;color:var(--text3)">(topics & questions to include)</span></label>
+      <div id="subj-sections-list"></div>
+      <button class="btn btn-sec btn-sm" style="margin-top:8px" onclick="addSectionRow()">+ Add section</button>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-sec" onclick="closeModal('modal-subject')">Cancel</button>
+      <button class="btn btn-ok" onclick="saveSubject()">Save subject</button>
+    </div>
+  </div>
+</div>
+
+<!-- ASSIGN SECTIONS MODAL -->
+<div class="modal-bg" id="modal-assign">
+  <div class="modal" id="modal-assign-content">
+  </div>
+</div>
+
+</body>
+</html>
